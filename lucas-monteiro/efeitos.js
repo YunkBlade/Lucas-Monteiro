@@ -1,6 +1,12 @@
 (() => {
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const raiz = document.documentElement, $ = (q) => document.querySelector(q);
+  // No celular, a barra do navegador muda a altura da tela durante a rolagem. A altura usada nos efeitos
+  // só é medida de novo quando a largura muda (girar o aparelho). No computador, sempre que a janela muda.
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let larga = raiz.clientWidth, aoMedir = () => {};
+  const mede = () => { raiz.style.setProperty('--alt', innerHeight + 'px'); aoMedir(); };
+  mede(); addEventListener('resize', () => { const w = raiz.clientWidth; if (mouse || w !== larga) { larga = w; mede(); } });
   // Barra do topo no celular: a linha das páginas some descendo e volta subindo
   if ($('.pags')) {
     let pedido = 0, antes = scrollY, sobe = false;
@@ -60,8 +66,7 @@
   // Looks: a rolagem troca o boné, e o toque continua funcionando
   const moda = $('#moda'), palco = $('#app .palco'), c = window.__c;
   if (moda && palco && c) {
-    const cabe = () => raiz.classList.toggle('presa', innerHeight >= 560);
-    cabe(); addEventListener('resize', cabe);
+    aoMedir = () => raiz.classList.toggle('presa', innerHeight >= 560); aoMedir();
     const medida = () => {
       const topo = moda.getBoundingClientRect().top + moda.firstElementChild.offsetHeight + 26;
       const total = moda.offsetHeight - moda.firstElementChild.offsetHeight - 26 - palco.offsetHeight;

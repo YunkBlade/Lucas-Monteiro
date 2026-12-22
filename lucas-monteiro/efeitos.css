@@ -20,9 +20,10 @@ header{view-transition-name:cabecalho}
 .arte img{transition:scale .4s cubic-bezier(.2,.8,.2,1)}.arte:hover img{scale:1.02}
 @keyframes zoom{from{opacity:0;scale:.92}}.lupa[open] img{animation:zoom .35s cubic-bezier(.2,.8,.2,1)}
 /* Looks presos na tela enquanto a pessoa rola */
-.presa #moda::after{content:"";display:block;height:200vh}
+.presa #moda::after{content:"";display:block;height:calc(var(--alt)*2)}
 .presa .palco{position:sticky;top:64px;padding-bottom:10px}
-.presa .palco>div:first-child{width:min(100%,620px,calc((100vh - 64px - 250px)*.835))!important;width:min(100%,620px,calc((100svh - 64px - 250px)*.835))!important}
+.presa .palco>div:first-child{width:min(100%,620px,calc((var(--alt) - 64px - 250px)*.835))!important}
+@supports(height:1svh){.presa .palco>div:first-child{width:min(100%,620px,calc((min(var(--alt),100svh) - 64px - 250px)*.835))!important}}
 
 @supports(animation-timeline:view()){
 @keyframes desliza{from{translate:min(22vw,300px) 0}}
@@ -36,11 +37,11 @@ header{view-transition-name:cabecalho}
 @keyframes foto{to{opacity:.15;scale:1.16}}
 @keyframes le{from{background-position:100% 0}to{background-position:0 0}}
 header::after{animation:linha linear both;animation-timeline:scroll(root)}
-main h2,.lin,.rede,main .g>div>dl>div{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
-.quatro figure,.prova li,.links li,.duas>div,#treino dl>div,#conteudo article,#trabalho article{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-.quatro figure:nth-child(2),.prova li:nth-child(2){animation-range:entry 8% entry 98%}
-.quatro figure:nth-child(3),.prova li:nth-child(3){animation-range:entry 16% cover 28%}
-.quatro figure:nth-child(4),.prova li:nth-child(4){animation-range:entry 24% cover 31%}
+main h2,.lin,.rede,main .g>div>dl>div{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% cover 20%;animation-range:entry 0% cover min(20%,28vh)}
+.quatro figure,.prova li,.links li,.duas>div,#treino dl>div,#conteudo article,#trabalho article{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% entry 90%;animation-range:entry 0% entry min(90%,28vh)}
+.quatro figure:nth-child(2),.prova li:nth-child(2){animation-range:entry 8% entry 98%;animation-range:entry min(8%,3vh) entry min(98%,30vh)}
+.quatro figure:nth-child(3),.prova li:nth-child(3){animation-range:entry 16% cover 28%;animation-range:entry min(16%,6vh) cover min(28%,32vh)}
+.quatro figure:nth-child(4),.prova li:nth-child(4){animation-range:entry 24% cover 31%;animation-range:entry min(24%,9vh) cover min(31%,34vh)}
 #growth>img{animation:cresce linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
 .vitrine{transform-origin:50% 0;animation:abre linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
 .pub li{view-timeline:--linha block}.pub b{transform-origin:0 50%;animation:barra linear both;animation-timeline:--linha;animation-range:entry 30% cover 42%}
