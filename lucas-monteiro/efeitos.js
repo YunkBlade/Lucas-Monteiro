@@ -1,33 +1,13 @@
 (() => {
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const raiz = document.documentElement, $ = (q) => document.querySelector(q);
-  // Menu que acompanha a rolagem e marca onde a pessoa está
-  const menus = {
-    '/': [['treino', 'Treino'], ['moda', 'Moda'], ['rotina', 'Rotina'], ['trabalhos', 'Trabalhos'], ['marcas', 'Marcas']],
-    '/portfolio': [['trabalho', 'Trabalho'], ['clientes', 'Clientes'], ['parcerias', 'Parcerias'], ['contato', 'Contato']],
-    '/influenciador': [['stories', 'Stories'], ['conteudo', 'Conteúdo'], ['marcas', 'Marcas']],
-    '/curriculo': [['trabalho', 'Trabalho'], ['marcas', 'Marcas'], ['curriculo', 'Currículo'], ['contato', 'Contato']]
-  };
-  const pag = location.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
-  const itens = (menus[pag] || []).filter(([id]) => document.getElementById(id));
-  if (itens.length) {
-    const n = document.createElement('nav');
-    n.className = 'doca' + (pag === '/' ? '' : ' so-celular'); n.setAttribute('aria-label', 'Ir para');
-    n.innerHTML = itens.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
-    document.body.append(n);
-    const alvos = itens.map(([id], i) => [document.getElementById(id), n.children[i]]);
+  // Barra do topo no celular: a linha das páginas some descendo e volta subindo
+  if ($('.pags')) {
     let pedido = 0, antes = scrollY, sobe = false;
     const olha = () => {
       pedido = 0;
-      const meio = innerHeight * .45;
-      const fim = scrollY + innerHeight > raiz.scrollHeight - 260;
-      // Descendo, some para não cobrir a leitura. Subindo, volta.
       if (Math.abs(scrollY - antes) > 6) { sobe = scrollY < antes; antes = scrollY; }
       raiz.classList.toggle('desce', !sobe && scrollY > 80);
-      n.classList.toggle('on', (sobe || n.contains(document.activeElement) && n.matches(':focus-within:has(:focus-visible)')) && scrollY > innerHeight * .6 && !fim);
-      let atual = null;
-      alvos.forEach(([s, a]) => { if (s.getBoundingClientRect().top <= meio) atual = a; });
-      alvos.forEach(([, a]) => a === atual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     };
     const pede = () => { if (!pedido) pedido = requestAnimationFrame(olha); };
     addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede); olha();

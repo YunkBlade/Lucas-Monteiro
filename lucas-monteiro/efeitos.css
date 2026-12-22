@@ -1,12 +1,4 @@
 /* Efeitos ligados à rolagem. Sem suporte ou com "reduzir movimento", a página fica parada e completa. */
-.doca{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,90px);opacity:0;visibility:hidden;display:flex;gap:2px;padding:5px;border-radius:99px;background:rgba(29,29,31,.9);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid #48484a;font:500 15px/1 -apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif;max-width:calc(100vw - 20px);box-sizing:border-box}
-.doca.on{transform:translate(-50%,0);opacity:1;visibility:visible}
-.doca a{color:#d2d2d7;text-decoration:none;min-height:44px;padding:0 16px;border-radius:99px;display:flex;align-items:center;white-space:nowrap}
-.doca a:hover{color:#fff}.doca a[aria-current]{background:#f5f5f7;color:#000;font-weight:600}
-.doca a:focus-visible{outline:3px solid #fff;outline-offset:-4px}
-@media(max-width:800px){.doca{font-size:14px}.doca a{padding:0 12px}}
-@media(max-width:374px){.doca{font-size:13px}.doca a{padding:0 9px}}
-@media(min-width:801px){.doca.so-celular{display:none}}
 .galeria+.setas{margin-top:18px}
 .lupa{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}.lupa::backdrop{background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.lupa[open]{display:grid;place-items:center}.lupa img{max-width:min(94vw,900px);max-height:86vh;max-height:86svh;width:auto;height:auto;border-radius:18px}.lupa button{position:fixed;top:16px;right:16px;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:#f5f5f7;color:#000;font:600 16px/1 -apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif;cursor:pointer}.lupa button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .setas{display:flex;gap:10px;justify-content:flex-end;max-width:1240px;margin:22px auto 0;padding:0 24px;box-sizing:border-box}
@@ -22,8 +14,6 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}
 header{view-transition-name:cabecalho}
 .pags{transition:opacity .25s,visibility .25s}
-.doca{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .45s}
-.doca a{transition:background-color .25s,color .25s}
 .w,.k{transition:background-color .2s,scale .2s}.w:active,.k:active,.setas button:active{scale:.96}
 .lk{transition:background-color .2s,scale .3s cubic-bezier(.2,.8,.2,1)}.lk:hover{scale:1.02}
 .look{transition:opacity .45s}
