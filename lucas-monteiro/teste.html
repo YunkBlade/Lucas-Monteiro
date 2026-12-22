@@ -19,6 +19,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 ul{margin:22px 0 0;padding:0;list-style:none}li{padding:14px 0;border-top:1px solid #3a3a3c}li strong{display:block;font-weight:600}li span{color:#d2d2d7;overflow-wrap:anywhere}
 .aviso{font-size:15px;color:#b8b8bd}
 #palco{position:fixed;inset:0;background:#000;display:none;flex-direction:column}
+#vidro{position:absolute;inset:0;z-index:2;touch-action:none}
 #palco iframe{flex:1;width:100%;border:0;background:#000}
 #barra{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:15px;font-weight:600;background:#1d1d1f;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}
 [hidden]{display:none!important}
@@ -27,7 +28,7 @@ ul{margin:22px 0 0;padding:0;list-style:none}li{padding:14px 0;border-top:1px so
 <body>
 <main id="inicio">
 <h1>Teste no seu celular</h1>
-<p>O site inteiro vai passar sozinho por esta tela, nas quatro páginas. Leva menos de um minuto. Não toque enquanto estiver rolando.</p>
+<p>O site inteiro vai passar sozinho por esta tela, nas quatro páginas. Leva menos de um minuto. Deixe o celular parado até aparecer o resultado.</p>
 <button type="button" id="vai">Começar o teste</button>
 <p class="aviso">Nada é enviado para ninguém. O resultado aparece aqui e você copia, se quiser.</p>
 </main>
@@ -38,12 +39,12 @@ ul{margin:22px 0 0;padding:0;list-style:none}li{padding:14px 0;border-top:1px so
 <button type="button" id="copia">Copiar resultado</button>
 <p class="aviso">Falta só o que a máquina não sente: abra <a href="/" style="color:#f5f5f7">a página normal</a>, role com o dedo e veja se algo pula ou trava.</p>
 </main>
-<div id="palco" aria-hidden="true"><iframe id="tela" title="Página em teste"></iframe><div id="barra"><span id="onde"></span><span id="quanto"></span></div></div>
+<div id="palco" aria-hidden="true"><div id="vidro"></div><iframe id="tela" title="Página em teste"></iframe><div id="barra"><span id="onde"></span><span id="quanto"></span></div></div>
 <script>
 (() => {
   const $ = (i) => document.getElementById(i), dorme = (ms) => new Promise((r) => setTimeout(r, ms));
   const paginas = [['/', 'Lifestyle'], ['/portfolio', 'Portfólio'], ['/influenciador', 'Influenciador'], ['/curriculo', 'Currículo']];
-  const achados = [], erros = [];
+  const achados = [], erros = [], medidas = [];
   let texto = '';
   const anota = (pag, tipo, oque) => { if (!achados.some((a) => a.pag === pag && a.tipo === tipo && a.oque === oque)) achados.push({ pag, tipo, oque }); };
   const abre = (url) => new Promise((ok, ruim) => {
@@ -90,17 +91,29 @@ ul{margin:22px 0 0;padding:0;list-style:none}li{padding:14px 0;border-top:1px so
       d.querySelectorAll('body *').forEach((e) => { if (est(e).position === 'fixed' && vis(e)) out.push(['Coisa flutuando', nome(e)]); });
       return out;
     };
-    const passo = w.innerHeight * .55; let antes = -1;
-    for (let i = 0; i < 90; i++) {
-      w.scrollBy({ top: passo, behavior: 'instant' }); await dorme(130);
+    // tela por tela até o fim: cada parada é confirmada, e a página só vale se chegou ao último pixel
+    const fundo = () => Math.max(0, d.documentElement.scrollHeight - w.innerHeight);
+    const passo = Math.round(w.innerHeight * .55); let telas = 1, alvo = 0, chegou = false;
+    for (let i = 0; i < 200 && !chegou; i++) {
+      alvo = Math.min(fundo(), alvo + passo);
+      let parou = false;
+      for (let t = 0; t < 14 && !parou; t++) {
+        w.scrollTo({ top: alvo, behavior: 'instant' }); await dorme(t ? 180 : 130);
+        parou = Math.abs(w.scrollY - Math.min(alvo, fundo())) < 4;
+      }
+      if (!parou) break;
+      telas++;
       if (cobertos().length) { await dorme(420); cobertos().forEach(([t, o]) => anota(pag, t, o)); }
-      if (Math.abs(w.scrollY - antes) < 2) break; antes = w.scrollY;
-      const tot = d.documentElement.scrollHeight - w.innerHeight; $('quanto').textContent = Math.min(100, Math.round(w.scrollY / tot * 100)) + '%';
+      $('quanto').textContent = Math.min(100, Math.round(w.scrollY / Math.max(1, fundo()) * 100)) + '%';
+      chegou = w.scrollY >= fundo() - 3;
     }
-    if (antes < 100) anota(pag, 'Não rolou', 'a página ficou parada no topo');
+    medidas.push({ pag, telas, chegou, onde: Math.round(w.scrollY), fundo: fundo() });
+    if (!chegou) anota(pag, 'Não chegou ao fim', 'parou em ' + Math.round(w.scrollY) + ' de ' + fundo() + ' px');
     await dorme(500);
     d.querySelectorAll('#app img').forEach((i) => { if (vis(i) && i.complete && !i.naturalWidth) anota(pag, 'Imagem não abriu', nome(i)); });
   }
+  // um toque no meio do teste não pode empurrar a página
+  $('vidro').addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
   $('vai').onclick = async () => {
     const t0 = Date.now(); $('inicio').hidden = true; $('palco').style.display = 'flex';
     for (const [k, [url, n]] of paginas.entries()) {
@@ -112,12 +125,13 @@ ul{margin:22px 0 0;padding:0;list-style:none}li{padding:14px 0;border-top:1px so
     const ua = navigator.userAgent, v = (ua.match(/Version\/([\d.]+)/) || ua.match(/Chrome\/(\d+)/) || [])[1] || '';
     const ap = (/iPhone/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' : 'Computador') + ', ' + (/Instagram/.test(ua) ? 'navegador do Instagram' : /CriOS|Chrome/.test(ua) ? 'Chrome' : 'Safari') + ' ' + v;
     $('titulo').textContent = achados.length ? (achados.length === 1 ? 'Achei 1 ponto' : 'Achei ' + achados.length + ' pontos') : 'Tudo certo neste aparelho';
-    $('resumo').textContent = achados.length ? 'Copie o resultado e me mande, que eu corrijo.' : 'Nada cortado, nada coberto, nada flutuando e todos os botões no tamanho do dedo, nas quatro páginas.';
+    const total = medidas.reduce((n, m) => n + m.telas, 0);
+    $('resumo').textContent = achados.length ? 'Copie o resultado e me mande, que eu corrijo.' : 'Conferi ' + total + ' telas, até o fim das quatro páginas. Nada cortado, nada coberto, nada flutuando e todos os botões no tamanho do dedo.';
     $('lista').innerHTML = '';
     achados.slice(0, 20).forEach((a) => { const li = document.createElement('li'), s = document.createElement('strong'), p = document.createElement('span'); s.textContent = a.tipo + ' em ' + a.pag; p.textContent = a.oque; li.append(s, p); $('lista').append(li); });
     const li = document.createElement('li'), s = document.createElement('strong'), p = document.createElement('span'); s.textContent = 'Aparelho'; p.textContent = ap + ', área de ' + tam + ', em ' + Math.round((Date.now() - t0) / 1000) + ' s'; li.append(s, p); $('lista').append(li);
-    texto = 'Teste do site no celular: ' + (achados.length ? achados.length + ' ponto(s)' : 'tudo certo') + '\n' + achados.map((a) => '- ' + a.tipo + ' em ' + a.pag + ': ' + a.oque).join('\n') + (achados.length ? '\n' : '') + p.textContent;
-    window.__r = { achados, erros, texto }; scrollTo(0, 0);
+    texto = 'Teste do site no celular: ' + (achados.length ? achados.length + ' ponto(s)' : 'tudo certo') + '\n' + achados.map((a) => '- ' + a.tipo + ' em ' + a.pag + ': ' + a.oque).join('\n') + (achados.length ? '\n' : '') + p.textContent + '\n' + total + ' telas: ' + medidas.map((m) => m.pag + ' ' + m.telas + (m.chegou ? '' : ' (incompleta)')).join(', ') + (matchMedia('(prefers-reduced-motion: reduce)').matches ? '\nReduzir movimento ligado' : '');
+    window.__r = { achados, erros, medidas, texto }; scrollTo(0, 0);
   };
   $('copia').onclick = async () => {
     const b = $('copia');
