@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Lucas Monteiro, treino, estilo e rotina"><meta property="og:description" content="Lucas Monteiro (@luksmontt), criador de conteúdo em São Paulo. Treino, moda street, vlog, comida e growth sem enrolação.">
-<meta property="og:image" content="https://luksmontt.vercel.app/img/og-index.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://luksmontt.vercel.app/img/og-index.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://luksmontt.vercel.app/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:'Inter';src:url(/fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -33,9 +33,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .nome{font-size:clamp(54px,min(10vw,15.5vh),136px)}
 .abre{display:block;height:auto;width:min(100%,max(400px,min(64vh,620px)));margin:6px auto 0}
 .prova{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:30px 24px}.prova li{border-top:2px solid #000;padding-top:18px}.pn{font-size:clamp(38px,5vw,68px)}
+.galeria{list-style:none;margin:0;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px max(24px,calc((100% - 1192px)/2));scroll-padding-left:max(24px,calc((100% - 1192px)/2))}.galeria::-webkit-scrollbar{display:none}.galeria li{flex:0 0 auto;scroll-snap-align:start}
+.arte{display:block;padding:0;border:0;background:none;border-radius:18px;cursor:zoom-in}.arte img{display:block;height:clamp(340px,56vh,520px);width:auto;border-radius:18px}
+.escura li{border-top-color:#f5f5f7}
 .duas{margin-top:clamp(56px,6vw,90px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:52px clamp(40px,7vw,100px)}.sub{margin:0 0 18px;font-size:27px;letter-spacing:-.03em;font-weight:600}
 .pub,.reels{list-style:none;margin:0;padding:0}.pub li{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:9px 0}.pub i{grid-column:1/-1;height:6px;border-radius:6px;background:#d2d2d7;overflow:hidden}.pub b{display:block;height:100%;border-radius:6px;background:#000}
-.reels{margin-top:18px}.reels li{display:flex;align-items:baseline;gap:18px;padding:14px 0;border-top:1px solid #c7c7cc}.reels strong{font-size:27px;letter-spacing:-.03em;min-width:2.2em;font-variant-numeric:tabular-nums}
+.reels{margin-top:18px}.reels li{border-top:1px solid #c7c7cc}.reels a{display:flex;align-items:center;gap:18px;padding:12px 0;min-height:44px;color:#000;text-decoration:none;line-height:1.3}.reels a:hover{color:#000}.reels a:hover b{background:#000;color:#fff}.reels span{flex:1}.reels small{font-size:15px;color:#333336}.reels b{flex:none;font-size:15px;font-weight:600;border:1.5px solid #000;border-radius:99px;padding:9px 16px}.reels strong{font-size:27px;letter-spacing:-.03em;min-width:2.5em;font-variant-numeric:tabular-nums}
 .links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .links li:last-child{grid-column:1/-1}.lk{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:84px;height:100%;box-sizing:border-box;padding:16px 24px;border-radius:20px;background:#1d1d1f;text-decoration:none;transition:background-color .2s}.lk strong{font-weight:600;font-size:19px}.lk span{color:#b0b0b5;font-size:16px}.lk:hover{background:#2c2c2e;color:#f5f5f7}
 .cartao{grid-column:1/-1}.cartao iframe{display:block;width:100%;max-width:560px;margin:0 auto;border:0;border-radius:16px;background:#fff}
@@ -43,6 +46,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 @media(max-width:800px){.barra{flex-wrap:wrap;padding-bottom:0}.pags{order:3;width:100%;justify-content:space-between;font-size:14px}.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.w,.look,.lk{transition:none}}
 </style>
+<link rel="stylesheet" href="/efeitos.css">
 </head>
 <body>
 <a class="pular" href="#conteudo-principal">Pular para o conteúdo</a>
@@ -66,26 +70,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 </div>
 </div>
 <img src="/img/cor-abre.webp" alt="Lucas de gorro amarelo, óculos de armação preta e moletom preto, olhando para a câmera" width="1600" height="1785" class="abre">
-<p class="m" style="margin-top: -30px; position: relative; font-size: 20px; color: #c7c7cc; max-width: 34em">Sou criador de conteúdo e publicitário. Aqui eu mostro o treino, o look do dia, o vlog da semana e o trabalho por trás de tudo.</p>
+<p class="m" style="margin-top: -30px; position: relative; font-size: 20px; color: #c7c7cc; max-width: 34em"><span class="le" style="--a: #f5f5f7; --b: #86868b">Sou criador de conteúdo e publicitário. Aqui eu mostro o treino, o look do dia, o vlog da semana e o trabalho por trás de tudo.</span></p>
 </section>
 
 <section id="redes" aria-labelledby="t-re" class="m" style="padding-top: clamp(90px, 10vw, 150px); scroll-margin-top: 90px">
 <h2 id="t-re" class="h" style="font-size: clamp(44px, 6.4vw, 92px)">Me acompanha</h2>
 <ul style="list-style: none; margin: clamp(28px, 3.4vw, 48px) 0 0; padding: 0">
 <li class="rede">
-<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Instagram</h3><p style="margin: 2px 0 0; color: #a1a1a6">@luksmontt</p></div>
-<div><p class="h num" data-fixo data-n="ig">2.330</p><p style="margin: 8px 0 0; color: #c7c7cc">seguidores</p><p data-fixo data-d="ig" style="margin: 2px 0 0; font-size: 15px; color: #a1a1a6">Conferido em 21 de dezembro de 2026</p></div>
+<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Instagram</h3><p style="margin: 2px 0 0; color: #b8b8bd">@luksmontt</p></div>
+<div><p class="h num" data-fixo data-n="ig">2.330</p><p style="margin: 8px 0 0; color: #c7c7cc">seguidores</p><p data-fixo data-d="ig" style="margin: 2px 0 0; font-size: 15px; color: #b8b8bd">Conferido em 21 de dezembro de 2026</p></div>
 <div class="acoes"><a class="w" href="https://www.instagram.com/luksmontt/" style="background: #f5f5f7; color: #000; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 48px; padding: 0 24px; display: flex; align-items: center">Seguir no Instagram</a><span data-fixo data-vivo="ig"></span></div>
 <div data-fixo data-cartao="ig" class="cartao" hidden></div>
 </li>
 <li class="rede">
-<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">TikTok</h3><p style="margin: 2px 0 0; color: #a1a1a6">@luksmontt</p></div>
-<div><p class="h num" data-fixo data-n="tt">1.221</p><p style="margin: 8px 0 0; color: #c7c7cc">seguidores e 18,1 mil curtidas</p><p data-fixo data-d="tt" style="margin: 2px 0 0; font-size: 15px; color: #a1a1a6">Conferido em 21 de dezembro de 2026</p></div>
+<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">TikTok</h3><p style="margin: 2px 0 0; color: #b8b8bd">@luksmontt</p></div>
+<div><p class="h num" data-fixo data-n="tt">1.221</p><p style="margin: 8px 0 0; color: #c7c7cc">seguidores e 18,1 mil curtidas</p><p data-fixo data-d="tt" style="margin: 2px 0 0; font-size: 15px; color: #b8b8bd">Conferido em 21 de dezembro de 2026</p></div>
 <div class="acoes"><a class="w" href="https://www.tiktok.com/@luksmontt" style="background: #f5f5f7; color: #000; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 48px; padding: 0 24px; display: flex; align-items: center">Seguir no TikTok</a><span data-fixo data-vivo="tt"></span></div>
 <div data-fixo data-cartao="tt" class="cartao" hidden></div>
 </li>
 <li class="rede">
-<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">YouTube</h3><p style="margin: 2px 0 0; color: #a1a1a6">@YunkBlade</p></div>
+<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">YouTube</h3><p style="margin: 2px 0 0; color: #b8b8bd">@YunkBlade</p></div>
 <div><p class="h num">YunkBlade</p><p style="margin: 8px 0 0; color: #c7c7cc">Shorts de treino e disciplina</p></div>
 <div class="acoes"><a class="w" href="https://www.youtube.com/@YunkBlade" style="background: #f5f5f7; color: #000; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 48px; padding: 0 24px; display: flex; align-items: center">Abrir o canal</a></div>
 
@@ -99,15 +103,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <p style="margin: 0 0 10px; flex: 0 1 460px; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.35; font-weight: 500">Sem fórmula mágica. Constância, carga e o celular apoiado em algum canto da academia gravando tudo.</p>
 </div>
 <div class="m quatro" style="margin-top: 40px">
-<figure style="margin: 0"><img src="/img/cor-press.webp" alt="Lucas levantando a barra acima da cabeça" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 6%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Desenvolvimento com barra</strong><br><span style="color: #a1a1a6">Ombro</span></figcaption></figure>
-<figure style="margin: 0"><img src="/img/cor-lateral.webp" alt="Lucas de braços abertos com halteres" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 6%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Elevação lateral</strong><br><span style="color: #a1a1a6">Ombro</span></figcaption></figure>
-<figure style="margin: 0"><img src="/img/cor-costas.webp" alt="Lucas de costas, de regata e boné azul, no aparelho" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 60%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Trabalho no aparelho</strong><br><span style="color: #a1a1a6">Visto de costas</span></figcaption></figure>
-<figure style="margin: 0"><img src="/img/cor-polia.webp" alt="Lucas puxando a barra na polia" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 20%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Barra na polia</strong><br><span style="color: #a1a1a6">Até a última série</span></figcaption></figure>
+<figure style="margin: 0"><img src="/img/cor-press.webp" alt="Lucas levantando a barra acima da cabeça" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 6%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Desenvolvimento com barra</strong><br><span style="color: #b8b8bd">Ombro</span></figcaption></figure>
+<figure style="margin: 0"><img src="/img/cor-lateral.webp" alt="Lucas de braços abertos com halteres" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 6%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Elevação lateral</strong><br><span style="color: #b8b8bd">Ombro</span></figcaption></figure>
+<figure style="margin: 0"><img src="/img/cor-costas.webp" alt="Lucas de costas, de regata e boné azul, no aparelho" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 60%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Trabalho no aparelho</strong><br><span style="color: #b8b8bd">Visto de costas</span></figcaption></figure>
+<figure style="margin: 0"><img src="/img/cor-polia.webp" alt="Lucas puxando a barra na polia" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 20%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Barra na polia</strong><br><span style="color: #b8b8bd">Até a última série</span></figcaption></figure>
 </div>
 <dl class="m" style="margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 26px 48px">
-<div><dt style="font-weight: 600; font-size: 21px">O look</dt><dd style="margin: 4px 0 0; color: #a1a1a6">Regata e bermuda pretas, meia branca alta, tênis branco e boné.</dd></div>
-<div><dt style="font-weight: 600; font-size: 21px">O vídeo</dt><dd style="margin: 4px 0 0; color: #a1a1a6">Vertical, corte no ritmo da música e cor escura, com cara de filme.</dd></div>
-<div><dt style="font-weight: 600; font-size: 21px">Onde uma marca entra</dt><dd style="margin: 4px 0 0; color: #a1a1a6">Garrafa, roupa, tênis, fone, suplemento ou a própria academia.</dd></div>
+<div><dt style="font-weight: 600; font-size: 21px">O look</dt><dd style="margin: 4px 0 0; color: #b8b8bd">Regata e bermuda pretas, meia branca alta, tênis branco e boné.</dd></div>
+<div><dt style="font-weight: 600; font-size: 21px">O vídeo</dt><dd style="margin: 4px 0 0; color: #b8b8bd">Vertical, corte no ritmo da música e cor escura, com cara de filme.</dd></div>
+<div><dt style="font-weight: 600; font-size: 21px">Onde uma marca entra</dt><dd style="margin: 4px 0 0; color: #b8b8bd">Garrafa, roupa, tênis, fone, suplemento ou a própria academia.</dd></div>
 </dl>
 </section>
 
@@ -116,19 +120,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <h2 id="t-mo" class="h" style="font-size: clamp(48px, 9vw, 128px)">Qual é o de hoje?</h2>
 <p style="margin: 18px auto 0; font-size: clamp(20px, 1.8vw, 24px); max-width: 28em; color: #c7c7cc">O óculos quase não muda. O que vai na cabeça decide o resto. Escolha um.</p>
 </div>
-<div class="m" style="margin-top: 26px">
+<div class="m palco" style="margin-top: 26px">
 <div style="position: relative; width: min(100%, 620px); aspect-ratio: 960 / 1150; margin: 0 auto">
-<img class="look" src="/img/cor-l_gorro.webp" alt="Lucas de gorro mostarda e moletom preto" style="opacity: 0">
 <img class="look" src="/img/cor-l_allstar.webp" alt="Lucas de boné preto com patch e correntes" style="opacity: 1">
+<img class="look" src="/img/cor-l_gorro.webp" alt="Lucas de gorro mostarda e moletom preto" style="opacity: 0">
 <img class="look" src="/img/cor-l_regata.webp" alt="Lucas de gorro preto e regata branca" style="opacity: 0">
 <img class="look" src="/img/cor-l_bulls.webp" alt="Lucas de boné branco e vermelho e camiseta branca" style="opacity: 0">
 <img class="look" src="/img/cor-l_claro.webp" alt="Lucas sorrindo, de boné claro e camiseta preta" style="opacity: 0">
 </div>
 <div role="group" aria-label="Escolha um look" style="display: flex; justify-content: center; gap: 10px; margin-top: 10px">
 
-<button type="button" aria-label="Gorro mostarda" aria-pressed="false" data-a="0" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid transparent; padding: 6px; background: transparent; cursor: pointer; display: grid"><span style="border-radius: 50%; border: 1px solid #6e6e73; background: #d9a21b"></span></button>
+<button type="button" aria-label="Boné preto com patch" aria-pressed="true" data-a="0" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid #f5f5f7; padding: 6px; background: transparent; cursor: pointer; display: grid"><span style="border-radius: 50%; border: 1px solid #6e6e73; background: linear-gradient(135deg, #1d1d1f 58%, #c8202f 58%)"></span></button>
 
-<button type="button" aria-label="Boné preto com patch" aria-pressed="true" data-a="1" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid #f5f5f7; padding: 6px; background: transparent; cursor: pointer; display: grid"><span style="border-radius: 50%; border: 1px solid #6e6e73; background: linear-gradient(135deg, #1d1d1f 58%, #c8202f 58%)"></span></button>
+<button type="button" aria-label="Gorro mostarda" aria-pressed="false" data-a="1" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid transparent; padding: 6px; background: transparent; cursor: pointer; display: grid"><span style="border-radius: 50%; border: 1px solid #6e6e73; background: #d9a21b"></span></button>
 
 <button type="button" aria-label="Gorro preto" aria-pressed="false" data-a="2" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid transparent; padding: 6px; background: transparent; cursor: pointer; display: grid"><span style="border-radius: 50%; border: 1px solid #6e6e73; background: #1d1d1f"></span></button>
 
@@ -139,7 +143,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 </div>
 <div aria-live="polite" style="text-align: center; margin-top: 18px; min-height: 92px">
 <h3 style="margin: 0; font-size: clamp(25px, 2.5vw, 34px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600">Boné preto com patch</h3>
-<p style="margin: 6px 0 0; color: #a1a1a6">Com camiseta preta e duas correntes douradas.</p>
+<p style="margin: 6px 0 0; color: #b8b8bd">Com camiseta preta e duas correntes douradas.</p>
 </div>
 </div>
 </section>
@@ -150,11 +154,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <p style="margin: 0 0 10px; flex: 0 1 440px; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.35; font-weight: 500">Trechos do vlog de 4 de dezembro, com a hora em que cada coisa aconteceu.</p>
 </div>
 <div class="dia" tabindex="0" role="region" aria-label="Linha do tempo do vlog, role para o lado">
-<figure><img src="/img/cor-quadra.webp" alt="Praça ao lado das quadras, com céu fechado" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h49</strong><br><span style="color: #a1a1a6">Passada na quadra, tempo fechando.</span></figcaption></figure>
-<figure><img src="/img/cor-elev.webp" alt="Lucas falando com a câmera a caminho" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h54</strong><br><span style="color: #a1a1a6">A caminho, falando sozinho com o celular.</span></figcaption></figure>
-<figure><img src="/img/cor-corredor.webp" alt="Corredor envidraçado com piso brilhante" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h56</strong><br><span style="color: #a1a1a6">Corredor vazio, luz boa, take garantido.</span></figcaption></figure>
-<figure><img src="/img/cor-prato.webp" alt="Prato com carne grelhada e salada com croutons" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">11h24</strong><br><span style="color: #a1a1a6">Almoço. A câmera come primeiro.</span></figcaption></figure>
+<figure><img src="/img/cor-quadra.webp" alt="Praça ao lado das quadras, com céu fechado" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h49</strong><br><span style="color: #b8b8bd">Passada na quadra, tempo fechando.</span></figcaption></figure>
+<figure><img src="/img/cor-elev.webp" alt="Lucas falando com a câmera a caminho" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h54</strong><br><span style="color: #b8b8bd">A caminho, falando sozinho com o celular.</span></figcaption></figure>
+<figure><img src="/img/cor-corredor.webp" alt="Corredor envidraçado com piso brilhante" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h56</strong><br><span style="color: #b8b8bd">Corredor vazio, luz boa, take garantido.</span></figcaption></figure>
+<figure><img src="/img/cor-prato.webp" alt="Prato com carne grelhada e salada com croutons" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">11h24</strong><br><span style="color: #b8b8bd">Almoço. A câmera come primeiro.</span></figcaption></figure>
 </div>
+<div data-fixo data-setas></div>
 </section>
 
 <section id="growth" aria-labelledby="t-gr" class="m" style="scroll-margin-top: 90px; padding-top: clamp(120px, 14vw, 210px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px clamp(40px, 7vw, 110px)">
@@ -166,19 +171,48 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 </div>
 </section>
 
-<section id="marcas" aria-labelledby="t-ma" style="margin-top: clamp(120px, 14vw, 210px); background: #f5f5f7; color: #000; scroll-margin-top: 90px">
+<section id="trabalhos" aria-labelledby="t-tb" style="scroll-margin-top: 90px">
+<div class="m" style="padding-top: clamp(120px, 14vw, 210px); padding-bottom: 36px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 60px">
+<h2 id="t-tb" class="h" style="font-size: clamp(56px, 10vw, 144px)">O que eu já fiz</h2>
+<p style="margin: 0 0 10px; flex: 0 1 440px; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.35; font-weight: 500">Artes que criei para clientes da agência. Toque em uma para ver de perto.</p>
+</div>
+<ul class="galeria" tabindex="0" aria-label="Artes, role para o lado">
+<li><button type="button" class="arte" aria-label="Ampliar a arte de HF Logística Express"><img src="/img/cor-artehf.webp" alt="Arte para HF Logística Express: fundo verde-limão, logo HF em azul e o título Nova cara" width="1080" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">HF Logística Express</strong><br><span style="color: #b8b8bd">Nova identidade</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de BNG Assistência Técnica"><img src="/img/cor-artebng.webp" alt="Arte para BNG Assistência Técnica: celular vinho sobre fundo escuro e o título iPhone 18" width="1080" height="1080" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">BNG Assistência Técnica</strong><br><span style="color: #b8b8bd">Post de lançamento</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de Angelita Lopes"><img src="/img/cor-arteange.webp" alt="Arte para Angelita Lopes: foto da consultora e o título Proteja seu veículo com quem entende do assunto" width="1080" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">Angelita Lopes</strong><br><span style="color: #b8b8bd">Capa de carrossel</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de Juca Bala, Copa Truck"><img src="/img/cor-artejuca.webp" alt="Arte para Juca Bala, Copa Truck: piloto de braços cruzados à frente do caminhão vermelho de corrida" width="759" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">Juca Bala, Copa Truck</strong><br><span style="color: #b8b8bd">Story</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de Empório +Saúde"><img src="/img/cor-arteemp.webp" alt="Arte para Empório +Saúde: tigelas de temperos e o título Mais sabor, mais saúde" width="1012" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">Empório +Saúde</strong><br><span style="color: #b8b8bd">Post de produto</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de AutoProtege"><img src="/img/cor-arteauto.webp" alt="Arte para AutoProtege: carro à noite e o título Você já pensou nisso?" width="1080" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">AutoProtege</strong><br><span style="color: #b8b8bd">Anúncio</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de João Barber"><img src="/img/cor-artejoao.webp" alt="Arte para João Barber: interior da barbearia em preto e branco e o título Segunda é dia de começar bem" width="900" height="1125" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">João Barber</strong><br><span style="color: #b8b8bd">Post da semana</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de Bruna Glock"><img src="/img/cor-artebruna.webp" alt="Arte para Bruna Glock: escudo dourado e o título Seguro ou proteção veicular?" width="1012" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">Bruna Glock</strong><br><span style="color: #b8b8bd">Capa de carrossel</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de Convix Contabilidade"><img src="/img/cor-arteconvix.webp" alt="Arte para Convix Contabilidade: mãos sobre relatórios e o título Organização financeira para pequenas empresas" width="1080" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">Convix Contabilidade</strong><br><span style="color: #b8b8bd">Capa de carrossel</span></p></li>
+</ul>
+<div data-fixo data-setas></div>
+<div class="m" style="padding-top: clamp(70px, 8vw, 120px)">
+<h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600">E resultados que já gerei</h3>
+<ul class="prova escura">
+<li><p class="h pn" data-fixo>17,7%</p><p style="margin: 12px 0 0; font-weight: 600">das exibições viraram clique, com cerca de 100 conversões em 30 dias</p><p style="margin: 6px 0 0; font-size: 16px; color: #b8b8bd">Neo-Z Arames, Google Ads</p></li>
+<li><p class="h pn" data-fixo>2.270</p><p style="margin: 12px 0 0; font-weight: 600">cliques no primeiro mês de anúncios, com CTR de 7,6%</p><p style="margin: 6px 0 0; font-size: 16px; color: #b8b8bd">Convix Contabilidade, Google Ads</p></li>
+<li><p class="h pn" data-fixo>40 mil</p><p style="margin: 12px 0 0; font-weight: 600">visualizações em 60 dias, com mais de 1,2 mil cliques no link</p><p style="margin: 6px 0 0; font-size: 16px; color: #b8b8bd">João Barber, Meta Ads, fevereiro a abril de 2026</p></li>
+<li><p class="h pn" data-fixo>34 mil</p><p style="margin: 12px 0 0; font-weight: 600">pessoas alcançadas em 14 dias, com R$ 131,77 de investimento</p><p style="margin: 6px 0 0; font-size: 16px; color: #b8b8bd">Angelita Lopes, Meta Ads, novembro de 2026</p></li>
+</ul>
+<p style="margin: 22px 0 0; font-size: 15px; color: #b8b8bd; max-width: 50em">Resultados das campanhas de cada cliente, tirados dos relatórios da época. Não são promessa de resultado para outras marcas.</p>
+</div>
+</section>
+
+<section id="marcas" class="vitrine" aria-labelledby="t-ma" style="margin-top: clamp(120px, 14vw, 210px); background: #f5f5f7; color: #000; scroll-margin-top: 90px">
 <div class="m" style="padding-top: clamp(80px, 10vw, 140px); padding-bottom: clamp(80px, 10vw, 140px)">
 <h2 id="t-ma" class="h" style="font-size: clamp(46px, 8vw, 116px); max-width: 9em">Sua marca cabe nesse dia?</h2>
 <div style="margin-top: clamp(40px, 5vw, 70px)">
 <h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; max-width: 17em; text-wrap: balance">Não é só alcance. É presença todo dia.</h3>
-<p style="margin: 14px 0 0; color: #424245; max-width: 36em">Quem me segue acompanha a rotina real: treino, look, trabalho e bastidor. É nesse dia que a sua marca entra.</p>
+<p style="margin: 14px 0 0; color: #333336; max-width: 36em">Quem me segue acompanha a rotina real: treino, look, trabalho e bastidor. É nesse dia que a sua marca entra.</p>
 <ul class="prova">
-<li><p class="h pn">57,3 mil</p><p style="margin: 10px 0 0; font-weight: 600">visualizações no Instagram</p><p style="margin: 2px 0 0; color: #424245; font-size: 16px">47,9 mil delas nos stories</p></li>
-<li><p class="h pn">271</p><p style="margin: 10px 0 0; font-weight: 600">stories publicados</p><p style="margin: 2px 0 0; color: #424245; font-size: 16px">176 respostas de quem assiste</p></li>
-<li><p class="h pn">1.716</p><p style="margin: 10px 0 0; font-weight: 600">interações</p><p style="margin: 2px 0 0; color: #424245; font-size: 16px">Em posts, stories e Reels</p></li>
-<li><p class="h pn">803</p><p style="margin: 10px 0 0; font-weight: 600">visitas ao perfil</p><p style="margin: 2px 0 0; color: #424245; font-size: 16px">Gente que viu e quis saber mais</p></li>
+<li><p class="h pn" data-fixo>57,3 mil</p><p style="margin: 10px 0 0; font-weight: 600">visualizações no Instagram</p><p style="margin: 2px 0 0; color: #333336; font-size: 16px">47,9 mil delas nos stories</p></li>
+<li><p class="h pn" data-fixo>271</p><p style="margin: 10px 0 0; font-weight: 600">stories publicados</p><p style="margin: 2px 0 0; color: #333336; font-size: 16px">176 respostas de quem assiste</p></li>
+<li><p class="h pn" data-fixo>1.716</p><p style="margin: 10px 0 0; font-weight: 600">interações</p><p style="margin: 2px 0 0; color: #333336; font-size: 16px">Em posts, stories e Reels</p></li>
+<li><p class="h pn" data-fixo>803</p><p style="margin: 10px 0 0; font-weight: 600">visitas ao perfil</p><p style="margin: 2px 0 0; color: #333336; font-size: 16px">Gente que viu e quis saber mais</p></li>
 </ul>
-<p style="margin: 18px 0 0; font-size: 15px; color: #424245">Instagram @luksmontt, de 21 de novembro a 20 de dezembro de 2026. Fonte: Insights do Instagram, conferidos em 21 de dezembro de 2026.</p>
+<p style="margin: 18px 0 0; font-size: 15px; color: #333336">Instagram @luksmontt, de 21 de novembro a 20 de dezembro de 2026. Fonte: Insights do Instagram, conferidos em 21 de dezembro de 2026.</p>
 </div>
 <div class="duas">
 <div><h3 class="sub">Quem me acompanha</h3>
@@ -187,32 +221,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <li><span>18 a 24 anos</span><strong>24,5%</strong><i aria-hidden="true"><b style="width: 24.5%"></b></i></li>
 <li><span>Mulheres</span><strong>58,6%</strong><i aria-hidden="true"><b style="width: 58.6%"></b></i></li>
 <li><span>Homens</span><strong>41,4%</strong><i aria-hidden="true"><b style="width: 41.4%"></b></i></li>
-<li><span>São Paulo, capital</span><strong>46,2%</strong><i aria-hidden="true"><b style="width: 46.2%"></b></i></li>
-<li><span>Guarulhos</span><strong>7,8%</strong><i aria-hidden="true"><b style="width: 7.8%"></b></i></li>
+<li><span>Moram na capital de São Paulo</span><strong>46,2%</strong><i aria-hidden="true"><b style="width: 46.2%"></b></i></li>
+<li><span>Moram em Guarulhos</span><strong>7,8%</strong><i aria-hidden="true"><b style="width: 7.8%"></b></i></li>
 </ul>
-<p style="margin: 16px 0 0; font-size: 16px; color: #424245">89,5% do público está no Brasil.</p></div>
-<div><h3 class="sub">Como os Reels andam</h3>
-<p style="margin: 0; color: #424245">Média de cerca de 613 visualizações nos 6 mais recentes. E 48,6% das visualizações vieram de quem ainda não me seguia.</p>
+<p style="margin: 16px 0 0; font-size: 15px; color: #333336">89,5% do público está no Brasil. Percentuais do público do @luksmontt. Fonte: Insights do Instagram, conferidos em 21 de dezembro de 2026.</p></div>
+<div><h3 class="sub">Como os vídeos andam</h3>
+<p style="margin: 0; color: #333336">Cerca de 613 visualizações por Reel nos 6 mais recentes. E 48,6% das visualizações vieram de quem ainda não me seguia.</p>
 <ul class="reels">
-<li><strong>961</strong><span>Fala direta sobre trabalho e preço</span></li>
-<li><strong>605</strong><span>Treino no ritmo da música</span></li>
-<li><strong>522</strong><span>Bastidor de trabalho e marketing</span></li>
-</ul></div>
+<li><a href="https://www.instagram.com/reel/DggqvtyhCet/"><strong>961</strong><span>Por que não ter vergonha de cobrar o seu preço<br><small>Instagram</small></span><b>Ver vídeo</b></a></li>
+<li><a href="https://www.instagram.com/reel/DhDS3bUBfJi/"><strong>605</strong><span>Treino na academia<br><small>Instagram</small></span><b>Ver vídeo</b></a></li>
+<li><a href="https://www.instagram.com/reel/Dgi_s3aNl1E/"><strong>522</strong><span>A nova IA da Meta e o que muda para as empresas<br><small>Instagram</small></span><b>Ver vídeo</b></a></li>
+<li><a href="https://www.tiktok.com/@luksmontt/video/7713634053777263873"><strong>4.207</strong><span>Sobre viver um romance<br><small>TikTok</small></span><b>Ver vídeo</b></a></li>
+</ul>
+<p style="margin: 16px 0 0; font-size: 15px; color: #333336">Fonte: Insights do Instagram e página pública do TikTok, conferidos em 21 de dezembro de 2026.</p></div>
 </div>
-<p style="margin: clamp(44px, 5vw, 70px) 0 0; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3; letter-spacing: -.025em; font-weight: 600; max-width: 27em; text-wrap: pretty">Você fala com um criador que também é publicitário. Eu roteirizo, gravo, edito, publico e mostro os números no final. Na carreira de marketing, já atendi 27 marcas.</p>
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px">
+<a class="k" href="https://wa.me/5511966238839?text=Oi%2C%20Lucas!%20Vi%20os%20n%C3%BAmeros%20no%20seu%20site%20e%20quero%20propor%20uma%20parceria." style="background: #000; color: #f5f5f7; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 56px; padding: 0 30px; display: flex; align-items: center">Propor no WhatsApp</a>
+<a href="mailto:lucas.monteiro.imidio@gmail.com?subject=Parceria%20com%20%40luksmontt" style="color: #000; font-weight: 600; min-height: 44px; display: flex; align-items: center; text-underline-offset: 6px">Prefiro mandar e-mail</a>
+</div>
+<p style="margin: clamp(44px, 5vw, 70px) 0 0; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3; letter-spacing: -.025em; font-weight: 600; max-width: 27em; text-wrap: pretty"><span class="le" style="--a: #000000; --b: #86868b">Você fala com um criador que também é publicitário. Eu roteirizo, gravo, edito, publico e mostro os números no final. Na carreira de marketing, já atendi 27 marcas.</span></p>
 <div style="margin-top: clamp(40px, 5vw, 70px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 44px 60px">
-<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Combina comigo</h3><p style="margin: 0; color: #424245">Fitness, suplemento, moda street, tênis, boné, óculos, acessório, comida, tecnologia e ferramenta de trabalho.</p></div>
-<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">O que eu entrego</h3><p style="margin: 0; color: #424245">Reels, stories com link, carrossel, foto de look, vídeo para o seu perfil ou anúncio e presença em evento em São Paulo.</p></div>
-<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Como funciona</h3><ol style="margin: 0; padding: 0 0 0 22px; color: #424245"><li>Você conta o produto e o objetivo.</li><li>Eu mando a ideia e o roteiro.</li><li>Você aprova, eu gravo e publico.</li><li>Você recebe os números do post.</li></ol></div>
+<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Combina comigo</h3><p style="margin: 0; color: #333336">Fitness, suplemento, moda street, tênis, boné, óculos, acessório, comida, tecnologia e ferramenta de trabalho.</p></div>
+<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">O que eu entrego</h3><p style="margin: 0; color: #333336">Reels, stories com link, carrossel, foto de look, vídeo para o seu perfil ou anúncio e presença em evento em São Paulo.</p></div>
+<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Como funciona</h3><ol style="margin: 0; padding: 0 0 0 22px; color: #333336"><li>Você conta o produto e o objetivo.</li><li>Eu mando a ideia e o roteiro.</li><li>Você aprova, eu gravo e publico.</li><li>Você recebe os números do post.</li></ol></div>
 </div>
 <div style="margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
 <a class="k" href="https://wa.me/5511966238839?text=Oi%2C%20Lucas!%20Tenho%20uma%20marca%20e%20quero%20propor%20uma%20parceria%20de%20conte%C3%BAdo." style="background: #000; color: #f5f5f7; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 56px; padding: 0 30px; display: flex; align-items: center">Propor no WhatsApp</a>
-<p style="margin: 0; font-size: 16px; color: #424245; max-width: 30em">Formato, prazo e valor a gente fecha na conversa. Toda publicidade é identificada no post.</p>
+<a href="mailto:lucas.monteiro.imidio@gmail.com?subject=Parceria%20com%20%40luksmontt" style="color: #000; font-weight: 600; min-height: 44px; display: flex; align-items: center; text-underline-offset: 6px">Prefiro mandar e-mail</a>
+<p style="margin: 0; font-size: 16px; color: #333336; max-width: 30em">Formato, prazo e valor a gente fecha na conversa. Toda publicidade é identificada no post.</p>
 </div>
 </div>
 </section>
 
-<section aria-labelledby="t-fi" class="m" style="padding-top: clamp(100px, 12vw, 180px); padding-bottom: clamp(90px, 11vw, 160px); text-align: center">
+<section aria-labelledby="t-fi" class="m" style="padding-top: clamp(64px, 6vw, 96px); padding-bottom: clamp(64px, 6vw, 96px); text-align: center">
 <h2 id="t-fi" class="h" style="font-size: clamp(56px, 10.4vw, 150px)">Te vejo lá.</h2>
 <div style="margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
 <a class="w" href="https://www.instagram.com/luksmontt/" style="background: #f5f5f7; color: #000; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 56px; padding: 0 30px; display: flex; align-items: center">Seguir no Instagram</a>
@@ -235,7 +276,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 </section>
 </main>
 
-<footer class="m" style="padding-bottom: 44px; font-size: 15px; color: #a1a1a6">
+<footer class="m" style="padding-bottom: 44px; font-size: 17px; color: #e3e3e8">
 <div style="border-top: 1px solid #2c2c2e; padding-top: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px">
 <span>FeelGood Company, <span style="white-space: nowrap">CNPJ 56.963.763/0001-92.</span> São Paulo, SP.</span>
 <a href="mailto:lucas.monteiro.imidio@gmail.com" style="padding: 8px 0; overflow-wrap: anywhere">lucas.monteiro.imidio@gmail.com</a>
@@ -270,26 +311,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 </div>
 </div>
 <img src="/img/cor-abre.webp" alt="Lucas de gorro amarelo, óculos de armação preta e moletom preto, olhando para a câmera" width="1600" height="1785" class="abre">
-<p class="m" style="margin-top: -30px; position: relative; font-size: 20px; color: #c7c7cc; max-width: 34em">Sou criador de conteúdo e publicitário. Aqui eu mostro o treino, o look do dia, o vlog da semana e o trabalho por trás de tudo.</p>
+<p class="m" style="margin-top: -30px; position: relative; font-size: 20px; color: #c7c7cc; max-width: 34em"><span class="le" style="--a: #f5f5f7; --b: #86868b">Sou criador de conteúdo e publicitário. Aqui eu mostro o treino, o look do dia, o vlog da semana e o trabalho por trás de tudo.</span></p>
 </section>
 
 <section id="redes" aria-labelledby="t-re" class="m" style="padding-top: clamp(90px, 10vw, 150px); scroll-margin-top: 90px">
 <h2 id="t-re" class="h" style="font-size: clamp(44px, 6.4vw, 92px)">Me acompanha</h2>
 <ul style="list-style: none; margin: clamp(28px, 3.4vw, 48px) 0 0; padding: 0">
 <li class="rede">
-<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Instagram</h3><p style="margin: 2px 0 0; color: #a1a1a6">@luksmontt</p></div>
-<div><p class="h num" data-fixo data-n="ig">2.330</p><p style="margin: 8px 0 0; color: #c7c7cc">seguidores</p><p data-fixo data-d="ig" style="margin: 2px 0 0; font-size: 15px; color: #a1a1a6">Conferido em 21 de dezembro de 2026</p></div>
+<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Instagram</h3><p style="margin: 2px 0 0; color: #b8b8bd">@luksmontt</p></div>
+<div><p class="h num" data-fixo data-n="ig">2.330</p><p style="margin: 8px 0 0; color: #c7c7cc">seguidores</p><p data-fixo data-d="ig" style="margin: 2px 0 0; font-size: 15px; color: #b8b8bd">Conferido em 21 de dezembro de 2026</p></div>
 <div class="acoes"><a class="w" href="https://www.instagram.com/luksmontt/" style="background: #f5f5f7; color: #000; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 48px; padding: 0 24px; display: flex; align-items: center">Seguir no Instagram</a><span data-fixo data-vivo="ig"></span></div>
 <div data-fixo data-cartao="ig" class="cartao" hidden></div>
 </li>
 <li class="rede">
-<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">TikTok</h3><p style="margin: 2px 0 0; color: #a1a1a6">@luksmontt</p></div>
-<div><p class="h num" data-fixo data-n="tt">1.221</p><p style="margin: 8px 0 0; color: #c7c7cc">seguidores e 18,1 mil curtidas</p><p data-fixo data-d="tt" style="margin: 2px 0 0; font-size: 15px; color: #a1a1a6">Conferido em 21 de dezembro de 2026</p></div>
+<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">TikTok</h3><p style="margin: 2px 0 0; color: #b8b8bd">@luksmontt</p></div>
+<div><p class="h num" data-fixo data-n="tt">1.221</p><p style="margin: 8px 0 0; color: #c7c7cc">seguidores e 18,1 mil curtidas</p><p data-fixo data-d="tt" style="margin: 2px 0 0; font-size: 15px; color: #b8b8bd">Conferido em 21 de dezembro de 2026</p></div>
 <div class="acoes"><a class="w" href="https://www.tiktok.com/@luksmontt" style="background: #f5f5f7; color: #000; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 48px; padding: 0 24px; display: flex; align-items: center">Seguir no TikTok</a><span data-fixo data-vivo="tt"></span></div>
 <div data-fixo data-cartao="tt" class="cartao" hidden></div>
 </li>
 <li class="rede">
-<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">YouTube</h3><p style="margin: 2px 0 0; color: #a1a1a6">@YunkBlade</p></div>
+<div><h3 style="margin: 0; font-size: 27px; letter-spacing: -.03em; font-weight: 600">YouTube</h3><p style="margin: 2px 0 0; color: #b8b8bd">@YunkBlade</p></div>
 <div><p class="h num">YunkBlade</p><p style="margin: 8px 0 0; color: #c7c7cc">Shorts de treino e disciplina</p></div>
 <div class="acoes"><a class="w" href="https://www.youtube.com/@YunkBlade" style="background: #f5f5f7; color: #000; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 48px; padding: 0 24px; display: flex; align-items: center">Abrir o canal</a></div>
 
@@ -303,15 +344,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <p style="margin: 0 0 10px; flex: 0 1 460px; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.35; font-weight: 500">Sem fórmula mágica. Constância, carga e o celular apoiado em algum canto da academia gravando tudo.</p>
 </div>
 <div class="m quatro" style="margin-top: 40px">
-<figure style="margin: 0"><img src="/img/cor-press.webp" alt="Lucas levantando a barra acima da cabeça" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 6%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Desenvolvimento com barra</strong><br><span style="color: #a1a1a6">Ombro</span></figcaption></figure>
-<figure style="margin: 0"><img src="/img/cor-lateral.webp" alt="Lucas de braços abertos com halteres" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 6%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Elevação lateral</strong><br><span style="color: #a1a1a6">Ombro</span></figcaption></figure>
-<figure style="margin: 0"><img src="/img/cor-costas.webp" alt="Lucas de costas, de regata e boné azul, no aparelho" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 60%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Trabalho no aparelho</strong><br><span style="color: #a1a1a6">Visto de costas</span></figcaption></figure>
-<figure style="margin: 0"><img src="/img/cor-polia.webp" alt="Lucas puxando a barra na polia" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 20%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Barra na polia</strong><br><span style="color: #a1a1a6">Até a última série</span></figcaption></figure>
+<figure style="margin: 0"><img src="/img/cor-press.webp" alt="Lucas levantando a barra acima da cabeça" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 6%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Desenvolvimento com barra</strong><br><span style="color: #b8b8bd">Ombro</span></figcaption></figure>
+<figure style="margin: 0"><img src="/img/cor-lateral.webp" alt="Lucas de braços abertos com halteres" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 6%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Elevação lateral</strong><br><span style="color: #b8b8bd">Ombro</span></figcaption></figure>
+<figure style="margin: 0"><img src="/img/cor-costas.webp" alt="Lucas de costas, de regata e boné azul, no aparelho" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 60%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Trabalho no aparelho</strong><br><span style="color: #b8b8bd">Visto de costas</span></figcaption></figure>
+<figure style="margin: 0"><img src="/img/cor-polia.webp" alt="Lucas puxando a barra na polia" loading="lazy" style="display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 20%; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-weight: 600">Barra na polia</strong><br><span style="color: #b8b8bd">Até a última série</span></figcaption></figure>
 </div>
 <dl class="m" style="margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 26px 48px">
-<div><dt style="font-weight: 600; font-size: 21px">O look</dt><dd style="margin: 4px 0 0; color: #a1a1a6">Regata e bermuda pretas, meia branca alta, tênis branco e boné.</dd></div>
-<div><dt style="font-weight: 600; font-size: 21px">O vídeo</dt><dd style="margin: 4px 0 0; color: #a1a1a6">Vertical, corte no ritmo da música e cor escura, com cara de filme.</dd></div>
-<div><dt style="font-weight: 600; font-size: 21px">Onde uma marca entra</dt><dd style="margin: 4px 0 0; color: #a1a1a6">Garrafa, roupa, tênis, fone, suplemento ou a própria academia.</dd></div>
+<div><dt style="font-weight: 600; font-size: 21px">O look</dt><dd style="margin: 4px 0 0; color: #b8b8bd">Regata e bermuda pretas, meia branca alta, tênis branco e boné.</dd></div>
+<div><dt style="font-weight: 600; font-size: 21px">O vídeo</dt><dd style="margin: 4px 0 0; color: #b8b8bd">Vertical, corte no ritmo da música e cor escura, com cara de filme.</dd></div>
+<div><dt style="font-weight: 600; font-size: 21px">Onde uma marca entra</dt><dd style="margin: 4px 0 0; color: #b8b8bd">Garrafa, roupa, tênis, fone, suplemento ou a própria academia.</dd></div>
 </dl>
 </section>
 
@@ -320,10 +361,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <h2 id="t-mo" class="h" style="font-size: clamp(48px, 9vw, 128px)">Qual é o de hoje?</h2>
 <p style="margin: 18px auto 0; font-size: clamp(20px, 1.8vw, 24px); max-width: 28em; color: #c7c7cc">O óculos quase não muda. O que vai na cabeça decide o resto. Escolha um.</p>
 </div>
-<div class="m" style="margin-top: 26px">
+<div class="m palco" style="margin-top: 26px">
 <div style="position: relative; width: min(100%, 620px); aspect-ratio: 960 / 1150; margin: 0 auto">
-<img class="look" src="/img/cor-l_gorro.webp" alt="Lucas de gorro mostarda e moletom preto" style="opacity: {{ o0 }}">
-<img class="look" src="/img/cor-l_allstar.webp" alt="Lucas de boné preto com patch e correntes" style="opacity: {{ o1 }}">
+<img class="look" src="/img/cor-l_allstar.webp" alt="Lucas de boné preto com patch e correntes" style="opacity: {{ o0 }}">
+<img class="look" src="/img/cor-l_gorro.webp" alt="Lucas de gorro mostarda e moletom preto" style="opacity: {{ o1 }}">
 <img class="look" src="/img/cor-l_regata.webp" alt="Lucas de gorro preto e regata branca" style="opacity: {{ o2 }}">
 <img class="look" src="/img/cor-l_bulls.webp" alt="Lucas de boné branco e vermelho e camiseta branca" style="opacity: {{ o3 }}">
 <img class="look" src="/img/cor-l_claro.webp" alt="Lucas sorrindo, de boné claro e camiseta preta" style="opacity: {{ o4 }}">
@@ -335,7 +376,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 </div>
 <div aria-live="polite" style="text-align: center; margin-top: 18px; min-height: 92px">
 <h3 style="margin: 0; font-size: clamp(25px, 2.5vw, 34px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600">{{ look.nome }}</h3>
-<p style="margin: 6px 0 0; color: #a1a1a6">{{ look.pecas }}</p>
+<p style="margin: 6px 0 0; color: #b8b8bd">{{ look.pecas }}</p>
 </div>
 </div>
 </section>
@@ -346,11 +387,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <p style="margin: 0 0 10px; flex: 0 1 440px; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.35; font-weight: 500">Trechos do vlog de 4 de dezembro, com a hora em que cada coisa aconteceu.</p>
 </div>
 <div class="dia" tabindex="0" role="region" aria-label="Linha do tempo do vlog, role para o lado">
-<figure><img src="/img/cor-quadra.webp" alt="Praça ao lado das quadras, com céu fechado" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h49</strong><br><span style="color: #a1a1a6">Passada na quadra, tempo fechando.</span></figcaption></figure>
-<figure><img src="/img/cor-elev.webp" alt="Lucas falando com a câmera a caminho" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h54</strong><br><span style="color: #a1a1a6">A caminho, falando sozinho com o celular.</span></figcaption></figure>
-<figure><img src="/img/cor-corredor.webp" alt="Corredor envidraçado com piso brilhante" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h56</strong><br><span style="color: #a1a1a6">Corredor vazio, luz boa, take garantido.</span></figcaption></figure>
-<figure><img src="/img/cor-prato.webp" alt="Prato com carne grelhada e salada com croutons" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">11h24</strong><br><span style="color: #a1a1a6">Almoço. A câmera come primeiro.</span></figcaption></figure>
+<figure><img src="/img/cor-quadra.webp" alt="Praça ao lado das quadras, com céu fechado" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h49</strong><br><span style="color: #b8b8bd">Passada na quadra, tempo fechando.</span></figcaption></figure>
+<figure><img src="/img/cor-elev.webp" alt="Lucas falando com a câmera a caminho" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h54</strong><br><span style="color: #b8b8bd">A caminho, falando sozinho com o celular.</span></figcaption></figure>
+<figure><img src="/img/cor-corredor.webp" alt="Corredor envidraçado com piso brilhante" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">10h56</strong><br><span style="color: #b8b8bd">Corredor vazio, luz boa, take garantido.</span></figcaption></figure>
+<figure><img src="/img/cor-prato.webp" alt="Prato com carne grelhada e salada com croutons" loading="lazy" style="display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 20px"><figcaption style="padding: 14px 2px 0"><strong style="font-size: 27px; letter-spacing: -.03em; font-weight: 600">11h24</strong><br><span style="color: #b8b8bd">Almoço. A câmera come primeiro.</span></figcaption></figure>
 </div>
+<div data-fixo data-setas></div>
 </section>
 
 <section id="growth" aria-labelledby="t-gr" class="m" style="scroll-margin-top: 90px; padding-top: clamp(120px, 14vw, 210px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px clamp(40px, 7vw, 110px)">
@@ -362,19 +404,48 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 </div>
 </section>
 
-<section id="marcas" aria-labelledby="t-ma" style="margin-top: clamp(120px, 14vw, 210px); background: #f5f5f7; color: #000; scroll-margin-top: 90px">
+<section id="trabalhos" aria-labelledby="t-tb" style="scroll-margin-top: 90px">
+<div class="m" style="padding-top: clamp(120px, 14vw, 210px); padding-bottom: 36px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 60px">
+<h2 id="t-tb" class="h" style="font-size: clamp(56px, 10vw, 144px)">O que eu já fiz</h2>
+<p style="margin: 0 0 10px; flex: 0 1 440px; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.35; font-weight: 500">Artes que criei para clientes da agência. Toque em uma para ver de perto.</p>
+</div>
+<ul class="galeria" tabindex="0" aria-label="Artes, role para o lado">
+<li><button type="button" class="arte" aria-label="Ampliar a arte de HF Logística Express"><img src="/img/cor-artehf.webp" alt="Arte para HF Logística Express: fundo verde-limão, logo HF em azul e o título Nova cara" width="1080" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">HF Logística Express</strong><br><span style="color: #b8b8bd">Nova identidade</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de BNG Assistência Técnica"><img src="/img/cor-artebng.webp" alt="Arte para BNG Assistência Técnica: celular vinho sobre fundo escuro e o título iPhone 18" width="1080" height="1080" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">BNG Assistência Técnica</strong><br><span style="color: #b8b8bd">Post de lançamento</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de Angelita Lopes"><img src="/img/cor-arteange.webp" alt="Arte para Angelita Lopes: foto da consultora e o título Proteja seu veículo com quem entende do assunto" width="1080" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">Angelita Lopes</strong><br><span style="color: #b8b8bd">Capa de carrossel</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de Juca Bala, Copa Truck"><img src="/img/cor-artejuca.webp" alt="Arte para Juca Bala, Copa Truck: piloto de braços cruzados à frente do caminhão vermelho de corrida" width="759" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">Juca Bala, Copa Truck</strong><br><span style="color: #b8b8bd">Story</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de Empório +Saúde"><img src="/img/cor-arteemp.webp" alt="Arte para Empório +Saúde: tigelas de temperos e o título Mais sabor, mais saúde" width="1012" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">Empório +Saúde</strong><br><span style="color: #b8b8bd">Post de produto</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de AutoProtege"><img src="/img/cor-arteauto.webp" alt="Arte para AutoProtege: carro à noite e o título Você já pensou nisso?" width="1080" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">AutoProtege</strong><br><span style="color: #b8b8bd">Anúncio</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de João Barber"><img src="/img/cor-artejoao.webp" alt="Arte para João Barber: interior da barbearia em preto e branco e o título Segunda é dia de começar bem" width="900" height="1125" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">João Barber</strong><br><span style="color: #b8b8bd">Post da semana</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de Bruna Glock"><img src="/img/cor-artebruna.webp" alt="Arte para Bruna Glock: escudo dourado e o título Seguro ou proteção veicular?" width="1012" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">Bruna Glock</strong><br><span style="color: #b8b8bd">Capa de carrossel</span></p></li>
+<li><button type="button" class="arte" aria-label="Ampliar a arte de Convix Contabilidade"><img src="/img/cor-arteconvix.webp" alt="Arte para Convix Contabilidade: mãos sobre relatórios e o título Organização financeira para pequenas empresas" width="1080" height="1350" loading="lazy"></button><p style="margin: 14px 2px 0; line-height: 1.35"><strong style="font-weight: 600">Convix Contabilidade</strong><br><span style="color: #b8b8bd">Capa de carrossel</span></p></li>
+</ul>
+<div data-fixo data-setas></div>
+<div class="m" style="padding-top: clamp(70px, 8vw, 120px)">
+<h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600">E resultados que já gerei</h3>
+<ul class="prova escura">
+<li><p class="h pn" data-fixo>17,7%</p><p style="margin: 12px 0 0; font-weight: 600">das exibições viraram clique, com cerca de 100 conversões em 30 dias</p><p style="margin: 6px 0 0; font-size: 16px; color: #b8b8bd">Neo-Z Arames, Google Ads</p></li>
+<li><p class="h pn" data-fixo>2.270</p><p style="margin: 12px 0 0; font-weight: 600">cliques no primeiro mês de anúncios, com CTR de 7,6%</p><p style="margin: 6px 0 0; font-size: 16px; color: #b8b8bd">Convix Contabilidade, Google Ads</p></li>
+<li><p class="h pn" data-fixo>40 mil</p><p style="margin: 12px 0 0; font-weight: 600">visualizações em 60 dias, com mais de 1,2 mil cliques no link</p><p style="margin: 6px 0 0; font-size: 16px; color: #b8b8bd">João Barber, Meta Ads, fevereiro a abril de 2026</p></li>
+<li><p class="h pn" data-fixo>34 mil</p><p style="margin: 12px 0 0; font-weight: 600">pessoas alcançadas em 14 dias, com R$ 131,77 de investimento</p><p style="margin: 6px 0 0; font-size: 16px; color: #b8b8bd">Angelita Lopes, Meta Ads, novembro de 2026</p></li>
+</ul>
+<p style="margin: 22px 0 0; font-size: 15px; color: #b8b8bd; max-width: 50em">Resultados das campanhas de cada cliente, tirados dos relatórios da época. Não são promessa de resultado para outras marcas.</p>
+</div>
+</section>
+
+<section id="marcas" class="vitrine" aria-labelledby="t-ma" style="margin-top: clamp(120px, 14vw, 210px); background: #f5f5f7; color: #000; scroll-margin-top: 90px">
 <div class="m" style="padding-top: clamp(80px, 10vw, 140px); padding-bottom: clamp(80px, 10vw, 140px)">
 <h2 id="t-ma" class="h" style="font-size: clamp(46px, 8vw, 116px); max-width: 9em">Sua marca cabe nesse dia?</h2>
 <div style="margin-top: clamp(40px, 5vw, 70px)">
 <h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; max-width: 17em; text-wrap: balance">Não é só alcance. É presença todo dia.</h3>
-<p style="margin: 14px 0 0; color: #424245; max-width: 36em">Quem me segue acompanha a rotina real: treino, look, trabalho e bastidor. É nesse dia que a sua marca entra.</p>
+<p style="margin: 14px 0 0; color: #333336; max-width: 36em">Quem me segue acompanha a rotina real: treino, look, trabalho e bastidor. É nesse dia que a sua marca entra.</p>
 <ul class="prova">
-<li><p class="h pn">57,3 mil</p><p style="margin: 10px 0 0; font-weight: 600">visualizações no Instagram</p><p style="margin: 2px 0 0; color: #424245; font-size: 16px">47,9 mil delas nos stories</p></li>
-<li><p class="h pn">271</p><p style="margin: 10px 0 0; font-weight: 600">stories publicados</p><p style="margin: 2px 0 0; color: #424245; font-size: 16px">176 respostas de quem assiste</p></li>
-<li><p class="h pn">1.716</p><p style="margin: 10px 0 0; font-weight: 600">interações</p><p style="margin: 2px 0 0; color: #424245; font-size: 16px">Em posts, stories e Reels</p></li>
-<li><p class="h pn">803</p><p style="margin: 10px 0 0; font-weight: 600">visitas ao perfil</p><p style="margin: 2px 0 0; color: #424245; font-size: 16px">Gente que viu e quis saber mais</p></li>
+<li><p class="h pn" data-fixo>57,3 mil</p><p style="margin: 10px 0 0; font-weight: 600">visualizações no Instagram</p><p style="margin: 2px 0 0; color: #333336; font-size: 16px">47,9 mil delas nos stories</p></li>
+<li><p class="h pn" data-fixo>271</p><p style="margin: 10px 0 0; font-weight: 600">stories publicados</p><p style="margin: 2px 0 0; color: #333336; font-size: 16px">176 respostas de quem assiste</p></li>
+<li><p class="h pn" data-fixo>1.716</p><p style="margin: 10px 0 0; font-weight: 600">interações</p><p style="margin: 2px 0 0; color: #333336; font-size: 16px">Em posts, stories e Reels</p></li>
+<li><p class="h pn" data-fixo>803</p><p style="margin: 10px 0 0; font-weight: 600">visitas ao perfil</p><p style="margin: 2px 0 0; color: #333336; font-size: 16px">Gente que viu e quis saber mais</p></li>
 </ul>
-<p style="margin: 18px 0 0; font-size: 15px; color: #424245">Instagram @luksmontt, de 21 de novembro a 20 de dezembro de 2026. Fonte: Insights do Instagram, conferidos em 21 de dezembro de 2026.</p>
+<p style="margin: 18px 0 0; font-size: 15px; color: #333336">Instagram @luksmontt, de 21 de novembro a 20 de dezembro de 2026. Fonte: Insights do Instagram, conferidos em 21 de dezembro de 2026.</p>
 </div>
 <div class="duas">
 <div><h3 class="sub">Quem me acompanha</h3>
@@ -383,32 +454,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 <li><span>18 a 24 anos</span><strong>24,5%</strong><i aria-hidden="true"><b style="width: 24.5%"></b></i></li>
 <li><span>Mulheres</span><strong>58,6%</strong><i aria-hidden="true"><b style="width: 58.6%"></b></i></li>
 <li><span>Homens</span><strong>41,4%</strong><i aria-hidden="true"><b style="width: 41.4%"></b></i></li>
-<li><span>São Paulo, capital</span><strong>46,2%</strong><i aria-hidden="true"><b style="width: 46.2%"></b></i></li>
-<li><span>Guarulhos</span><strong>7,8%</strong><i aria-hidden="true"><b style="width: 7.8%"></b></i></li>
+<li><span>Moram na capital de São Paulo</span><strong>46,2%</strong><i aria-hidden="true"><b style="width: 46.2%"></b></i></li>
+<li><span>Moram em Guarulhos</span><strong>7,8%</strong><i aria-hidden="true"><b style="width: 7.8%"></b></i></li>
 </ul>
-<p style="margin: 16px 0 0; font-size: 16px; color: #424245">89,5% do público está no Brasil.</p></div>
-<div><h3 class="sub">Como os Reels andam</h3>
-<p style="margin: 0; color: #424245">Média de cerca de 613 visualizações nos 6 mais recentes. E 48,6% das visualizações vieram de quem ainda não me seguia.</p>
+<p style="margin: 16px 0 0; font-size: 15px; color: #333336">89,5% do público está no Brasil. Percentuais do público do @luksmontt. Fonte: Insights do Instagram, conferidos em 21 de dezembro de 2026.</p></div>
+<div><h3 class="sub">Como os vídeos andam</h3>
+<p style="margin: 0; color: #333336">Cerca de 613 visualizações por Reel nos 6 mais recentes. E 48,6% das visualizações vieram de quem ainda não me seguia.</p>
 <ul class="reels">
-<li><strong>961</strong><span>Fala direta sobre trabalho e preço</span></li>
-<li><strong>605</strong><span>Treino no ritmo da música</span></li>
-<li><strong>522</strong><span>Bastidor de trabalho e marketing</span></li>
-</ul></div>
+<li><a href="https://www.instagram.com/reel/DggqvtyhCet/"><strong>961</strong><span>Por que não ter vergonha de cobrar o seu preço<br><small>Instagram</small></span><b>Ver vídeo</b></a></li>
+<li><a href="https://www.instagram.com/reel/DhDS3bUBfJi/"><strong>605</strong><span>Treino na academia<br><small>Instagram</small></span><b>Ver vídeo</b></a></li>
+<li><a href="https://www.instagram.com/reel/Dgi_s3aNl1E/"><strong>522</strong><span>A nova IA da Meta e o que muda para as empresas<br><small>Instagram</small></span><b>Ver vídeo</b></a></li>
+<li><a href="https://www.tiktok.com/@luksmontt/video/7713634053777263873"><strong>4.207</strong><span>Sobre viver um romance<br><small>TikTok</small></span><b>Ver vídeo</b></a></li>
+</ul>
+<p style="margin: 16px 0 0; font-size: 15px; color: #333336">Fonte: Insights do Instagram e página pública do TikTok, conferidos em 21 de dezembro de 2026.</p></div>
 </div>
-<p style="margin: clamp(44px, 5vw, 70px) 0 0; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3; letter-spacing: -.025em; font-weight: 600; max-width: 27em; text-wrap: pretty">Você fala com um criador que também é publicitário. Eu roteirizo, gravo, edito, publico e mostro os números no final. Na carreira de marketing, já atendi 27 marcas.</p>
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px">
+<a class="k" href="https://wa.me/5511966238839?text=Oi%2C%20Lucas!%20Vi%20os%20n%C3%BAmeros%20no%20seu%20site%20e%20quero%20propor%20uma%20parceria." style="background: #000; color: #f5f5f7; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 56px; padding: 0 30px; display: flex; align-items: center">Propor no WhatsApp</a>
+<a href="mailto:lucas.monteiro.imidio@gmail.com?subject=Parceria%20com%20%40luksmontt" style="color: #000; font-weight: 600; min-height: 44px; display: flex; align-items: center; text-underline-offset: 6px">Prefiro mandar e-mail</a>
+</div>
+<p style="margin: clamp(44px, 5vw, 70px) 0 0; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3; letter-spacing: -.025em; font-weight: 600; max-width: 27em; text-wrap: pretty"><span class="le" style="--a: #000000; --b: #86868b">Você fala com um criador que também é publicitário. Eu roteirizo, gravo, edito, publico e mostro os números no final. Na carreira de marketing, já atendi 27 marcas.</span></p>
 <div style="margin-top: clamp(40px, 5vw, 70px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 44px 60px">
-<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Combina comigo</h3><p style="margin: 0; color: #424245">Fitness, suplemento, moda street, tênis, boné, óculos, acessório, comida, tecnologia e ferramenta de trabalho.</p></div>
-<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">O que eu entrego</h3><p style="margin: 0; color: #424245">Reels, stories com link, carrossel, foto de look, vídeo para o seu perfil ou anúncio e presença em evento em São Paulo.</p></div>
-<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Como funciona</h3><ol style="margin: 0; padding: 0 0 0 22px; color: #424245"><li>Você conta o produto e o objetivo.</li><li>Eu mando a ideia e o roteiro.</li><li>Você aprova, eu gravo e publico.</li><li>Você recebe os números do post.</li></ol></div>
+<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Combina comigo</h3><p style="margin: 0; color: #333336">Fitness, suplemento, moda street, tênis, boné, óculos, acessório, comida, tecnologia e ferramenta de trabalho.</p></div>
+<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">O que eu entrego</h3><p style="margin: 0; color: #333336">Reels, stories com link, carrossel, foto de look, vídeo para o seu perfil ou anúncio e presença em evento em São Paulo.</p></div>
+<div><h3 style="margin: 0 0 12px; font-size: 27px; letter-spacing: -.03em; font-weight: 600">Como funciona</h3><ol style="margin: 0; padding: 0 0 0 22px; color: #333336"><li>Você conta o produto e o objetivo.</li><li>Eu mando a ideia e o roteiro.</li><li>Você aprova, eu gravo e publico.</li><li>Você recebe os números do post.</li></ol></div>
 </div>
 <div style="margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
 <a class="k" href="https://wa.me/5511966238839?text=Oi%2C%20Lucas!%20Tenho%20uma%20marca%20e%20quero%20propor%20uma%20parceria%20de%20conte%C3%BAdo." style="background: #000; color: #f5f5f7; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 56px; padding: 0 30px; display: flex; align-items: center">Propor no WhatsApp</a>
-<p style="margin: 0; font-size: 16px; color: #424245; max-width: 30em">Formato, prazo e valor a gente fecha na conversa. Toda publicidade é identificada no post.</p>
+<a href="mailto:lucas.monteiro.imidio@gmail.com?subject=Parceria%20com%20%40luksmontt" style="color: #000; font-weight: 600; min-height: 44px; display: flex; align-items: center; text-underline-offset: 6px">Prefiro mandar e-mail</a>
+<p style="margin: 0; font-size: 16px; color: #333336; max-width: 30em">Formato, prazo e valor a gente fecha na conversa. Toda publicidade é identificada no post.</p>
 </div>
 </div>
 </section>
 
-<section aria-labelledby="t-fi" class="m" style="padding-top: clamp(100px, 12vw, 180px); padding-bottom: clamp(90px, 11vw, 160px); text-align: center">
+<section aria-labelledby="t-fi" class="m" style="padding-top: clamp(64px, 6vw, 96px); padding-bottom: clamp(64px, 6vw, 96px); text-align: center">
 <h2 id="t-fi" class="h" style="font-size: clamp(56px, 10.4vw, 150px)">Te vejo lá.</h2>
 <div style="margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
 <a class="w" href="https://www.instagram.com/luksmontt/" style="background: #f5f5f7; color: #000; text-decoration: none; font-weight: 600; border-radius: 99px; min-height: 56px; padding: 0 30px; display: flex; align-items: center">Seguir no Instagram</a>
@@ -431,7 +509,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 </section>
 </main>
 
-<footer class="m" style="padding-bottom: 44px; font-size: 15px; color: #a1a1a6">
+<footer class="m" style="padding-bottom: 44px; font-size: 17px; color: #e3e3e8">
 <div style="border-top: 1px solid #2c2c2e; padding-top: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px">
 <span>FeelGood Company, <span style="white-space: nowrap">CNPJ 56.963.763/0001-92.</span> São Paulo, SP.</span>
 <a href="mailto:lucas.monteiro.imidio@gmail.com" style="padding: 8px 0; overflow-wrap: anywhere">lucas.monteiro.imidio@gmail.com</a>
@@ -477,12 +555,12 @@ function liga(c) {
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { k: 1 };
+this.state = { k: 0 };
 }
 renderVals() {
 const L = [
-{ nome: 'Gorro mostarda', pecas: 'Com moletom preto, óculos de armação grossa e brinco.', cor: '#d9a21b' },
 { nome: 'Boné preto com patch', pecas: 'Com camiseta preta e duas correntes douradas.', cor: 'linear-gradient(135deg, #1d1d1f 58%, #c8202f 58%)' },
+{ nome: 'Gorro mostarda', pecas: 'Com moletom preto, óculos de armação grossa e brinco.', cor: '#d9a21b' },
 { nome: 'Gorro preto', pecas: 'Com regata branca canelada e corrente fina.', cor: '#1d1d1f' },
 { nome: 'Boné branco e vermelho', pecas: 'Com camiseta branca lisa e fone sem fio.', cor: 'linear-gradient(135deg, #f5f5f7 54%, #c8402a 54%)' },
 { nome: 'Boné claro de aba preta', pecas: 'Com camiseta preta e o melhor acessório: o sorriso.', cor: 'linear-gradient(180deg, #d6d6cc 56%, #1d1d1f 56%)' }
@@ -493,8 +571,10 @@ L.forEach((x, n) => { r['o' + n] = n === k ? 1 : 0; });
 return r;
 }
 }
-liga(new Component({}));
+liga(window.__c = new Component({}));
 </script>
+<script src="/efeitos.js" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"nav a[href^='/']"},"eagerness":"moderate"}]}</script>
 <script src="/redes.js" defer></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="luksmontt, criador de conteúdo"><meta property="og:description" content="Lucas Monteiro, criador de conteúdo em São Paulo. Treino, lifestyle, dia a dia e growth sem enrolação.">
-<meta property="og:image" content="https://luksmontt.vercel.app/img/og-influenciador.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://luksmontt.vercel.app/img/og-influenciador.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://luksmontt.vercel.app/influenciador"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:'Inter';src:url(/fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -29,6 +29,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ff
 @media(max-width:900px){.navl{display:none!important}}
 @media(max-width:760px){.tiras{height:128cqw;gap:3px}.nome{font-size:16cqw;bottom:2cqw}}
 </style>
+<link rel="stylesheet" href="/efeitos.css">
 </head>
 <body>
 <a class="pular" href="#conteudo-principal">Pular para o conteúdo</a>
@@ -335,8 +336,10 @@ S.forEach((x, k) => { r['o' + k] = k === s ? 1 : 0; });
 return r;
 }
 }
-liga(new Component({}));
+liga(window.__c = new Component({}));
 </script>
+<script src="/efeitos.js" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"nav a[href^='/']"},"eagerness":"moderate"}]}</script>
 <script src="/redes.js" defer></script>
 </body>
 </html>

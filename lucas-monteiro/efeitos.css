@@ -1,0 +1,57 @@
+/* Efeitos ligados à rolagem. Sem suporte ou com "reduzir movimento", a página fica parada e completa. */
+.doca{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,90px);opacity:0;visibility:hidden;display:flex;gap:2px;padding:5px;border-radius:99px;background:rgba(29,29,31,.9);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid #48484a;font:500 15px/1 -apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif;max-width:calc(100vw - 20px);box-sizing:border-box}
+.doca.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.doca a{color:#d2d2d7;text-decoration:none;min-height:44px;padding:0 16px;border-radius:99px;display:flex;align-items:center;white-space:nowrap}
+.doca a:hover{color:#fff}.doca a[aria-current]{background:#f5f5f7;color:#000;font-weight:600}
+.doca a:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+@media(max-width:800px){.doca{font-size:14px}.doca a{padding:0 12px}}
+@media(max-width:374px){.doca{font-size:13px}.doca a{padding:0 9px}}
+@media(min-width:801px){.doca.so-celular{display:none}}
+.galeria+.setas{margin-top:18px}
+.lupa{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}.lupa::backdrop{background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.lupa[open]{display:grid;place-items:center}.lupa img{max-width:min(94vw,900px);max-height:86vh;max-height:86svh;width:auto;height:auto;border-radius:18px}.lupa button{position:fixed;top:16px;right:16px;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:#f5f5f7;color:#000;font:600 16px/1 -apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif;cursor:pointer}.lupa button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.setas{display:flex;gap:10px;justify-content:flex-end;max-width:1240px;margin:22px auto 0;padding:0 24px;box-sizing:border-box}
+.setas button{width:48px;height:48px;border-radius:50%;border:0;background:#1d1d1f;color:#f5f5f7;cursor:pointer;display:grid;place-items:center}
+.setas button:hover{background:#3a3a3c}.setas button:disabled{color:#6e6e73;background:#141415;cursor:default}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.topo{color:#f5f5f7;background:rgba(0,0,0,.84)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}
+header{view-transition-name:cabecalho}
+.doca{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .45s}
+.doca a{transition:background-color .25s,color .25s}
+.w,.k{transition:background-color .2s,scale .2s}.w:active,.k:active,.setas button:active{scale:.96}
+.lk{transition:background-color .2s,scale .3s cubic-bezier(.2,.8,.2,1)}.lk:hover{scale:1.02}
+.look{transition:opacity .45s}
+.arte img{transition:scale .4s cubic-bezier(.2,.8,.2,1)}.arte:hover img{scale:1.02}
+@keyframes zoom{from{opacity:0;scale:.92}}.lupa[open] img{animation:zoom .35s cubic-bezier(.2,.8,.2,1)}
+/* Looks presos na tela enquanto a pessoa rola */
+.presa #moda::after{content:"";display:block;height:200vh}
+.presa .palco{position:sticky;top:64px;padding-bottom:10px}
+.presa .palco>div:first-child{width:min(100%,620px,calc((100vh - 64px - 250px)*.835))!important;width:min(100%,620px,calc((100svh - 64px - 250px)*.835))!important}
+
+@supports(animation-timeline:view()){
+@keyframes desliza{from{translate:min(22vw,300px) 0}}
+.galeria{view-timeline:--gal block}.galeria li{animation:desliza linear both;animation-timeline:--gal;animation-range:entry 0% cover 45%}
+@keyframes sobe{from{opacity:0;translate:0 56px}}
+@keyframes cresce{from{opacity:0;scale:.88}}
+@keyframes barra{from{transform:scaleX(0)}}
+@keyframes linha{to{transform:scaleX(1)}}
+@keyframes abre{from{scale:.9;border-radius:56px}}
+@keyframes sai{to{opacity:0;translate:0 -50px;scale:.94}}
+@keyframes foto{to{opacity:.15;scale:1.16}}
+@keyframes le{from{background-position:100% 0}to{background-position:0 0}}
+header::after{animation:linha linear both;animation-timeline:scroll(root)}
+main h2,.lin,.rede,main .g>div>dl>div{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
+.quatro figure,.prova li,.links li,.duas>div,#treino dl>div,#conteudo article,#trabalho article{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+.quatro figure:nth-child(2),.prova li:nth-child(2){animation-range:entry 8% entry 98%}
+.quatro figure:nth-child(3),.prova li:nth-child(3){animation-range:entry 16% cover 28%}
+.quatro figure:nth-child(4),.prova li:nth-child(4){animation-range:entry 24% cover 31%}
+#growth>img{animation:cresce linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+.vitrine{transform-origin:50% 0;animation:abre linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+.pub li{view-timeline:--linha block}.pub b{transform-origin:0 50%;animation:barra linear both;animation-timeline:--linha;animation-range:entry 30% cover 42%}
+.nome,.nome+p{animation:sai linear both;animation-timeline:scroll(root);animation-range:60px 62vh}
+.abre{transform-origin:50% 40%;animation:foto linear both;animation-timeline:scroll(root);animation-range:0px 95vh}
+.le{color:transparent;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:le linear both;animation-timeline:view();animation-range:cover 12% cover 48%}
+}}
