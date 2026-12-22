@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teste no celular</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Inter';src:url(/fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#f5f5f7;font:400 18px/1.45 -apple-system,BlinkMacSystemFont,'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100vh;min-height:100svh;padding:32px 24px;display:flex;flex-direction:column;justify-content:center;max-width:620px;margin:0 auto}
+h1{margin:0;font-size:clamp(42px,12vw,72px);line-height:1;letter-spacing:-.05em;font-weight:600;text-wrap:balance}
+p{margin:18px 0 0;color:#d2d2d7}
+button{margin-top:28px;min-height:56px;padding:0 30px;border:0;border-radius:99px;background:#f5f5f7;color:#000;font-family:inherit;font-size:18px;font-weight:600;line-height:1;cursor:pointer;align-self:flex-start}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ul{margin:22px 0 0;padding:0;list-style:none}li{padding:14px 0;border-top:1px solid #3a3a3c}li strong{display:block;font-weight:600}li span{color:#d2d2d7;overflow-wrap:anywhere}
+.aviso{font-size:15px;color:#b8b8bd}
+#palco{position:fixed;inset:0;background:#000;display:none;flex-direction:column}
+#palco iframe{flex:1;width:100%;border:0;background:#000}
+#barra{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:15px;font-weight:600;background:#1d1d1f;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="inicio">
+<h1>Teste no seu celular</h1>
+<p>O site inteiro vai passar sozinho por esta tela, nas quatro páginas. Leva menos de um minuto. Não toque enquanto estiver rolando.</p>
+<button type="button" id="vai">Começar o teste</button>
+<p class="aviso">Nada é enviado para ninguém. O resultado aparece aqui e você copia, se quiser.</p>
+</main>
+<main id="fim" hidden aria-live="polite">
+<h1 id="titulo"></h1>
+<p id="resumo"></p>
+<ul id="lista"></ul>
+<button type="button" id="copia">Copiar resultado</button>
+<p class="aviso">Falta só o que a máquina não sente: abra <a href="/" style="color:#f5f5f7">a página normal</a>, role com o dedo e veja se algo pula ou trava.</p>
+</main>
+<div id="palco" aria-hidden="true"><iframe id="tela" title="Página em teste"></iframe><div id="barra"><span id="onde"></span><span id="quanto"></span></div></div>
+<script>
+(() => {
+  const $ = (i) => document.getElementById(i), dorme = (ms) => new Promise((r) => setTimeout(r, ms));
+  const paginas = [['/', 'Lifestyle'], ['/portfolio', 'Portfólio'], ['/influenciador', 'Influenciador'], ['/curriculo', 'Currículo']];
+  const achados = [], erros = [];
+  let texto = '';
+  const anota = (pag, tipo, oque) => { if (!achados.some((a) => a.pag === pag && a.tipo === tipo && a.oque === oque)) achados.push({ pag, tipo, oque }); };
+  const abre = (url) => new Promise((ok, ruim) => {
+    const f = $('tela'), t = setTimeout(() => ruim(new Error('demorou')), 25000);
+    f.onload = () => { clearTimeout(t); ok(f.contentWindow); };
+    f.src = url;
+  });
+  const nome = (e) => (e.textContent.trim() || e.getAttribute('aria-label') || e.getAttribute('alt') || e.tagName).replace(/\s+/g, ' ').slice(0, 40);
+  async function confere(w, pag) {
+    const d = w.document, est = (e) => w.getComputedStyle(e);
+    w.addEventListener('error', (e) => { if (e.message) erros.push(pag + ': ' + e.message); });
+    const vis = (e) => { const c = est(e), r = e.getBoundingClientRect(); return c.visibility !== 'hidden' && c.display !== 'none' && r.width > 0 && r.height > 0; };
+    const opaco = (e) => { let o = 1; for (let x = e; x && x !== d.body; x = x.parentElement) o *= +est(x).opacity; return o; };
+    if (d.fonts) await d.fonts.ready;
+    await dorme(500);
+    // medidas da página inteira
+    if (d.documentElement.scrollWidth > w.innerWidth + 1) anota(pag, 'Rola para o lado', (d.documentElement.scrollWidth - w.innerWidth) + ' px a mais');
+    d.querySelectorAll('#app h1,#app h2,#app h3,#app p,#app a,#app button,#app li,#app dd,#app dt,#app strong,#app figcaption').forEach((e) => {
+      if (!vis(e) || e.closest('.dia,.galeria,.pags') || est(e).display === 'inline') return;
+      if (e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 2) anota(pag, 'Texto cortado', nome(e));
+    });
+    d.querySelectorAll('#app a,#app button,#app summary').forEach((e) => {
+      if (!vis(e) || est(e).display === 'inline') return;
+      if (e.offsetHeight < 43.5) anota(pag, 'Pequeno para o dedo', nome(e) + ' (' + e.offsetHeight + ' px de altura)');
+    });
+    d.querySelectorAll('nav a').forEach((e) => { const r = e.getBoundingClientRect(); if (vis(e) && (r.right > w.innerWidth + 1 || r.left < -1)) anota(pag, 'Fora da tela', nome(e)); });
+    // descendo a página
+    const cobertos = () => {
+      const h = d.querySelector('header'), pg = d.querySelector('.pags'); let topo = h.getBoundingClientRect().bottom;
+      if (pg && est(pg).visibility === 'visible' && +est(pg).opacity > .5) topo = Math.max(topo, pg.getBoundingClientRect().bottom);
+      const out = [], t = d.createTreeWalker(d.querySelector('#app main'), 4);
+      while (t.nextNode()) {
+        const n = t.currentNode; if (!n.data.trim()) continue;
+        const p = n.parentElement; if (!vis(p) || p.closest('template,[aria-hidden=true]')) continue;
+        const g = d.createRange(); g.selectNodeContents(n);
+        for (const r of g.getClientRects()) {
+          if (r.top < topo + 1 || r.bottom > w.innerHeight || r.left < 0 || r.right > w.innerWidth || r.width < 4) continue;
+          const x = d.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          if (x && !(x.contains(p) || p.contains(x)) && !x.closest('main')) out.push(['Texto coberto', n.data.trim().slice(0, 40)]);
+          const m = (r.top + r.bottom) / 2 / w.innerHeight;
+          if (m > .32 && m < .6 && !p.closest('.look,.nome,h1') && opaco(p) < .9 && !p.closest('section:first-of-type')) out.push(['Texto apagado', n.data.trim().slice(0, 40)]);
+        }
+      }
+      d.querySelectorAll('body *').forEach((e) => { if (est(e).position === 'fixed' && vis(e)) out.push(['Coisa flutuando', nome(e)]); });
+      return out;
+    };
+    const passo = w.innerHeight * .55; let antes = -1;
+    for (let i = 0; i < 90; i++) {
+      w.scrollBy({ top: passo, behavior: 'instant' }); await dorme(130);
+      if (cobertos().length) { await dorme(420); cobertos().forEach(([t, o]) => anota(pag, t, o)); }
+      if (Math.abs(w.scrollY - antes) < 2) break; antes = w.scrollY;
+      const tot = d.documentElement.scrollHeight - w.innerHeight; $('quanto').textContent = Math.min(100, Math.round(w.scrollY / tot * 100)) + '%';
+    }
+    if (antes < 100) anota(pag, 'Não rolou', 'a página ficou parada no topo');
+    await dorme(500);
+    d.querySelectorAll('#app img').forEach((i) => { if (vis(i) && i.complete && !i.naturalWidth) anota(pag, 'Imagem não abriu', nome(i)); });
+  }
+  $('vai').onclick = async () => {
+    const t0 = Date.now(); $('inicio').hidden = true; $('palco').style.display = 'flex';
+    for (const [k, [url, n]] of paginas.entries()) {
+      $('onde').textContent = n + ', página ' + (k + 1) + ' de 4'; $('quanto').textContent = '0%';
+      try { const w = await abre(url); await confere(w, n); } catch (e) { anota(n, 'Não terminou', e.message || String(e)); }
+    }
+    const f = $('tela'), tam = f.clientWidth + ' × ' + f.clientHeight; f.src = 'about:blank'; $('palco').style.display = 'none'; $('fim').hidden = false;
+    erros.forEach((e) => anota('Código', 'Erro', e.slice(0, 120)));
+    const ua = navigator.userAgent, v = (ua.match(/Version\/([\d.]+)/) || ua.match(/Chrome\/(\d+)/) || [])[1] || '';
+    const ap = (/iPhone/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' : 'Computador') + ', ' + (/Instagram/.test(ua) ? 'navegador do Instagram' : /CriOS|Chrome/.test(ua) ? 'Chrome' : 'Safari') + ' ' + v;
+    $('titulo').textContent = achados.length ? (achados.length === 1 ? 'Achei 1 ponto' : 'Achei ' + achados.length + ' pontos') : 'Tudo certo neste aparelho';
+    $('resumo').textContent = achados.length ? 'Copie o resultado e me mande, que eu corrijo.' : 'Nada cortado, nada coberto, nada flutuando e todos os botões no tamanho do dedo, nas quatro páginas.';
+    $('lista').innerHTML = '';
+    achados.slice(0, 20).forEach((a) => { const li = document.createElement('li'), s = document.createElement('strong'), p = document.createElement('span'); s.textContent = a.tipo + ' em ' + a.pag; p.textContent = a.oque; li.append(s, p); $('lista').append(li); });
+    const li = document.createElement('li'), s = document.createElement('strong'), p = document.createElement('span'); s.textContent = 'Aparelho'; p.textContent = ap + ', área de ' + tam + ', em ' + Math.round((Date.now() - t0) / 1000) + ' s'; li.append(s, p); $('lista').append(li);
+    texto = 'Teste do site no celular: ' + (achados.length ? achados.length + ' ponto(s)' : 'tudo certo') + '\n' + achados.map((a) => '- ' + a.tipo + ' em ' + a.pag + ': ' + a.oque).join('\n') + (achados.length ? '\n' : '') + p.textContent;
+    window.__r = { achados, erros, texto }; scrollTo(0, 0);
+  };
+  $('copia').onclick = async () => {
+    const b = $('copia');
+    try { await navigator.clipboard.writeText(texto); b.textContent = 'Copiado'; }
+    catch (e) { const t = document.createElement('textarea'); t.value = texto; document.body.append(t); t.select(); b.textContent = document.execCommand('copy') ? 'Copiado' : 'Tire um print desta tela'; t.remove(); }
+  };
+})();
+</script>
+</body>
+</html>
