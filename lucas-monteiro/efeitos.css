@@ -33,7 +33,7 @@ header{view-transition-name:cabecalho}
 
 @supports(animation-timeline:view()){
 @keyframes desliza{from{translate:min(22vw,300px) 0}}
-.galeria{view-timeline:--gal block}.galeria li{animation:desliza linear both;animation-timeline:--gal;animation-range:entry 0% cover 45%}
+.galeria{view-timeline:--gal block}.galeria li>*{animation:desliza linear both;animation-timeline:--gal;animation-range:entry 0% cover 45%}
 @keyframes sobe{from{opacity:0;translate:0 56px}}
 @keyframes cresce{from{opacity:0;scale:.88}}
 @keyframes barra{from{transform:scaleX(0)}}
