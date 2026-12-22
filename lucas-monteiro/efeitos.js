@@ -16,12 +16,15 @@
     n.innerHTML = itens.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
     document.body.append(n);
     const alvos = itens.map(([id], i) => [document.getElementById(id), n.children[i]]);
-    let pedido = 0;
+    let pedido = 0, antes = scrollY, sobe = false;
     const olha = () => {
       pedido = 0;
       const meio = innerHeight * .45;
       const fim = scrollY + innerHeight > raiz.scrollHeight - 260;
-      n.classList.toggle('on', scrollY > innerHeight * .6 && !fim);
+      // Descendo, some para não cobrir a leitura. Subindo, volta.
+      if (Math.abs(scrollY - antes) > 6) { sobe = scrollY < antes; antes = scrollY; }
+      raiz.classList.toggle('desce', !sobe && scrollY > 80);
+      n.classList.toggle('on', (sobe || n.contains(document.activeElement) && n.matches(':focus-within:has(:focus-visible)')) && scrollY > innerHeight * .6 && !fim);
       let atual = null;
       alvos.forEach(([s, a]) => { if (s.getBoundingClientRect().top <= meio) atual = a; });
       alvos.forEach(([, a]) => a === atual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
