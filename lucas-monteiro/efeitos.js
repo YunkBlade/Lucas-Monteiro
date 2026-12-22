@@ -6,6 +6,16 @@
   const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   let larga = raiz.clientWidth, aoMedir = () => {};
   const mede = () => { raiz.style.setProperty('--alt', innerHeight + 'px'); aoMedir(); };
+  // Link direto para uma seção (luksmontt.vercel.app/marcas): abre já no lugar, sem percorrer a página.
+  // A rolagem suave só liga depois que a página carregou.
+  const ida = (performance.getEntriesByType('navigation')[0] || {}).type || 'navigate';
+  const alvo = ida === 'navigate' && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  let mexeu = false;
+  const chega = () => { if (alvo && !mexeu) alvo.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+  if (alvo) ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => { mexeu = true; }, { once: true, passive: true }));
+  addEventListener('DOMContentLoaded', chega);
+  if (document.fonts) document.fonts.ready.then(chega);
+  addEventListener('load', () => { chega(); requestAnimationFrame(() => raiz.classList.add('suave')); });
   mede(); addEventListener('resize', () => { const w = raiz.clientWidth; if (mouse || w !== larga) { larga = w; mede(); } });
   // Barra do topo no celular: a linha das páginas some descendo e volta subindo
   if ($('.pags')) {
